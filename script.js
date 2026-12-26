@@ -2563,14 +2563,11 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
     };
 
     let winMaxAnim = null;
-    let winMinRaf = null;
-    let suctionP = 0;
+    let winMinAnim = null;
+    let minToken = 0;
     let suctionGeom = null;
-    let suctionWin = null;
     let dockHitTimer = null;
-
-    const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const smoothstep = t => t * t * (3 - 2 * t);
+    let dockGulpTimer = null;
 
     const findDockTarget = () => {
       const list = [
@@ -2609,36 +2606,9 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       const center = getDockRestCenter(dockTarget);
       if (!wr.width || !wr.height || !center) return { ox: 50, dx: 0, dy: 44 };
       const rawOx = ((center.x - wr.left) / wr.width) * 100;
-      const ox = Math.max(6, Math.min(94, rawOx));
+      const ox = Math.max(8, Math.min(92, rawOx));
       const anchorX = wr.left + (ox / 100) * wr.width;
       return { ox, dx: center.x - anchorX, dy: center.y - wr.bottom };
-    };
-
-    const applySuctionFrame = (win, geom, p) => {
-      const ox = geom.ox;
-      const slice = y => {
-        const pull = smoothstep(clamp01((p * 1.48 - (1 - y) * 0.44) / 0.58)) * 0.96;
-        return {
-          l: (ox * pull).toFixed(2),
-          r: (100 - (100 - ox) * pull).toFixed(2),
-          y: Math.round(y * 100)
-        };
-      };
-      const s0 = slice(0), s1 = slice(0.25), s2 = slice(0.5), s3 = slice(0.75), s4 = slice(1);
-      const poly = `polygon(${s0.l}% 0%, ${s0.r}% 0%, ${s1.r}% 25%, ${s2.r}% 50%, ${s3.r}% 75%, ${s4.r}% 100%, ${s4.l}% 100%, ${s3.l}% 75%, ${s2.l}% 50%, ${s1.l}% 25%)`;
-
-      const spout = smoothstep(clamp01(p / 0.34));
-      const tx = geom.dx * smoothstep(clamp01(p / 0.45));
-      const ty = geom.dy * spout;
-      const drain = clamp01((p - 0.14) / 0.86);
-      const sy = 1 - 0.96 * (drain * drain);
-      const sxRaw = clamp01((p - 0.26) / 0.74);
-      const sx = 1 - 0.88 * (sxRaw * sxRaw);
-      const op = p < 0.80 ? 1 : Math.max(0, 1 - (p - 0.80) / 0.20);
-
-      win.style.clipPath = poly;
-      win.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
-      win.style.opacity = op.toFixed(3);
     };
 
     const clearSuctionInline = win => {
@@ -2654,30 +2624,29 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       if (mode === 'gulp') {
         el.animate([
           { transform: 'translate3d(0, 0, 0) scale(1, 1)' },
-          { transform: 'translate3d(0, 4px, 0) scale(1.26, 0.76)', offset: 0.32 },
-          { transform: 'translate3d(0, -3px, 0) scale(0.92, 1.12)', offset: 0.64 },
-          { transform: 'translate3d(0, 1px, 0) scale(1.04, 0.97)', offset: 0.84 },
+          { transform: 'translate3d(0, 3px, 0) scale(1.22, 0.80)', offset: 0.34 },
+          { transform: 'translate3d(0, -2px, 0) scale(0.94, 1.09)', offset: 0.66 },
           { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
-        ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        ], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
         el.classList.remove('suck-hit');
         void el.offsetWidth;
         el.classList.add('suck-hit');
         clearTimeout(dockHitTimer);
-        dockHitTimer = setTimeout(() => el.classList.remove('suck-hit'), 460);
+        dockHitTimer = setTimeout(() => el.classList.remove('suck-hit'), 440);
       } else {
         el.animate([
           { transform: 'translate3d(0, 0, 0) scale(1, 1)' },
-          { transform: 'translate3d(0, 3px, 0) scale(1.16, 0.84)', offset: 0.28 },
-          { transform: 'translate3d(0, -5px, 0) scale(0.90, 1.16)', offset: 0.64 },
+          { transform: 'translate3d(0, 2px, 0) scale(1.14, 0.86)', offset: 0.28 },
+          { transform: 'translate3d(0, -4px, 0) scale(0.92, 1.12)', offset: 0.64 },
           { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
-        ], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        ], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
       }
     };
 
     const setMinimized = wantMin => {
       const root = document.documentElement;
       const isMin = root.classList.contains('win-minimized');
-      const isAnimating = root.classList.contains('win-minimizing');
+      const isAnimating = Boolean(winMinAnim);
       if (wantMin === isMin && !isAnimating) return;
 
       const win = $('main');
@@ -2686,10 +2655,12 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
         document.activeElement.blur();
       }
       if (winMaxAnim) { winMaxAnim.cancel(); winMaxAnim = null; }
-      if (winMinRaf) { cancelAnimationFrame(winMinRaf); winMinRaf = null; }
+      clearTimeout(dockGulpTimer);
 
       const dockTarget = findDockTarget();
-      if (!win || reduce) {
+      if (!win || reduce || typeof win.animate !== 'function') {
+        minToken += 1;
+        if (winMinAnim) { winMinAnim.cancel(); winMinAnim = null; }
         clearSuctionInline(win);
         root.classList.remove('win-minimizing');
         if (wantMin) {
@@ -2699,77 +2670,103 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
             syncMaxState();
           }
           root.classList.add('win-minimized');
-          suctionP = 1;
         } else {
           root.classList.remove('win-minimized');
           if (dwRaf) { cancelAnimationFrame(dwRaf); dwRaf = null; }
           resetDw();
-          suctionP = 0;
         }
         return;
       }
 
-      if (!isAnimating || suctionWin !== win) {
+      const token = ++minToken;
+      let fromTransform = null;
+      let fromOpacity = null;
+
+      if (isAnimating) {
+        const cs = getComputedStyle(win);
+        fromTransform = cs.transform && cs.transform !== 'none' ? cs.transform : 'translate3d(0, 0, 0) scale(1, 1)';
+        fromOpacity = Number.isFinite(parseFloat(cs.opacity)) ? parseFloat(cs.opacity) : 1;
+        winMinAnim.cancel();
+        winMinAnim = null;
+      } else {
         if (typeof win.getAnimations === 'function') {
           win.getAnimations().forEach(a => a.cancel());
         }
         clearSuctionInline(win);
         suctionGeom = measureSuctionGeom(win, dockTarget);
-        suctionWin = win;
-        suctionP = isMin ? 1 : 0;
       }
 
-      const startP = suctionP;
-      const endP = wantMin ? 1 : 0;
-      const baseDur = wantMin ? 480 : 500;
-      const dur = Math.max(140, baseDur * Math.abs(endP - startP));
-      let gulped = false;
+      const geom = suctionGeom || measureSuctionGeom(win, dockTarget);
+      suctionGeom = geom;
 
-      win.style.transformOrigin = `${suctionGeom.ox.toFixed(2)}% 100%`;
-      applySuctionFrame(win, suctionGeom, startP);
+      win.style.transformOrigin = `${geom.ox.toFixed(2)}% 100%`;
       root.classList.add('win-minimizing');
 
-      if (!wantMin) {
+      if (wantMin) {
+        root.classList.add('win-minimized');
+      } else {
         root.classList.remove('win-minimized');
         if (dwRaf) { cancelAnimationFrame(dwRaf); dwRaf = null; }
         resetDw();
-        if (startP > 0.7) pulseDockIcon(dockTarget, 'launch');
+        if (!isAnimating) pulseDockIcon(dockTarget, 'launch');
       }
 
-      const t0 = performance.now();
-      const tick = now => {
-        const raw = clamp01((now - t0) / dur);
-        const eased = wantMin
-          ? (raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2)
-          : (1 - Math.pow(1 - raw, 3));
-        suctionP = startP + (endP - startP) * eased;
-        applySuctionFrame(win, suctionGeom, suctionP);
+      const dx = geom.dx;
+      const dy = geom.dy;
+      const endMinTransform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(0.06, 0.04)`;
+      let keyframes;
+      let dur;
+      let easing;
 
-        if (wantMin && !gulped && suctionP >= 0.74) {
-          gulped = true;
-          pulseDockIcon(dockTarget, 'gulp');
-        }
+      if (wantMin) {
+        dur = isAnimating ? 300 : 400;
+        easing = 'cubic-bezier(0.32, 0.02, 0.22, 1)';
+        keyframes = isAnimating
+          ? [
+              { transform: fromTransform, opacity: fromOpacity },
+              { transform: endMinTransform, opacity: 0 }
+            ]
+          : [
+              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1, offset: 0 },
+              { transform: `translate3d(${(dx * 0.22).toFixed(2)}px, ${(dy * 0.28).toFixed(2)}px, 0) scale(0.84, 0.78)`, opacity: 0.98, offset: 0.36 },
+              { transform: `translate3d(${(dx * 0.84).toFixed(2)}px, ${(dy * 0.88).toFixed(2)}px, 0) scale(0.28, 0.19)`, opacity: 0.84, offset: 0.76 },
+              { transform: endMinTransform, opacity: 0, offset: 1 }
+            ];
+        dockGulpTimer = setTimeout(() => {
+          if (token === minToken) pulseDockIcon(dockTarget, 'gulp');
+        }, Math.round(dur * 0.66));
+      } else {
+        dur = isAnimating ? 340 : 440;
+        easing = 'cubic-bezier(0.18, 0.89, 0.24, 1)';
+        keyframes = isAnimating
+          ? [
+              { transform: fromTransform, opacity: fromOpacity },
+              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 }
+            ]
+          : [
+              { transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(0.08, 0.05)`, opacity: 0, offset: 0 },
+              { transform: `translate3d(${(dx * 0.42).toFixed(2)}px, ${(dy * 0.44).toFixed(2)}px, 0) scale(0.56, 0.48)`, opacity: 0.94, offset: 0.26 },
+              { transform: `translate3d(${(dx * 0.03).toFixed(2)}px, -3px, 0) scale(1.01, 1.006)`, opacity: 1, offset: 0.72 },
+              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1, offset: 1 }
+            ];
+      }
 
-        if (raw < 1) {
-          winMinRaf = requestAnimationFrame(tick);
-        } else {
-          winMinRaf = null;
-          suctionP = endP;
-          clearSuctionInline(win);
-          root.classList.remove('win-minimizing');
-          if (wantMin) {
-            if (root.classList.contains('win-maximized')) {
-              root.classList.remove('win-maximized');
-              try { sessionStorage.setItem('rp-win-max', '0'); } catch (_) {}
-              syncMaxState();
-            }
-            root.classList.add('win-minimized');
-          }
-          suctionGeom = null;
-          suctionWin = null;
+      const anim = win.animate(keyframes, { duration: dur, easing, fill: 'both' });
+      winMinAnim = anim;
+
+      anim.onfinish = () => {
+        if (token !== minToken) return;
+        root.classList.remove('win-minimizing');
+        if (wantMin && root.classList.contains('win-maximized')) {
+          root.classList.remove('win-maximized');
+          try { sessionStorage.setItem('rp-win-max', '0'); } catch (_) {}
+          syncMaxState();
         }
+        anim.cancel();
+        clearSuctionInline(win);
+        winMinAnim = null;
+        suctionGeom = null;
       };
-      winMinRaf = requestAnimationFrame(tick);
     };
 
     const toggleMaximize = () => {
@@ -2782,12 +2779,9 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       if (document.activeElement && document.activeElement.closest?.('.win-bar')) {
         document.activeElement.blur();
       }
-      let first = null, fromR = '', fromShadow = '';
+      let first = null;
       if (win && !reduce && typeof win.animate === 'function') {
         first = win.getBoundingClientRect();
-        const cs = getComputedStyle(win);
-        fromR = cs.borderRadius;
-        fromShadow = cs.boxShadow;
         if (winMaxAnim) { winMaxAnim.cancel(); winMaxAnim = null; }
       }
       const isMax = document.documentElement.classList.toggle('win-maximized');
@@ -2797,25 +2791,16 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       if (win && first && !reduce) {
         document.documentElement.classList.add('win-morphing');
         const last = win.getBoundingClientRect();
-        const csEnd = getComputedStyle(win);
         const dx = (first.left + first.width / 2) - (last.left + last.width / 2);
         const dy = (first.top + first.height / 2) - (last.top + last.height / 2);
         const sx = first.width / Math.max(1, last.width);
         const sy = first.height / Math.max(1, last.height);
         win.style.transformOrigin = '50% 50%';
         winMaxAnim = win.animate([
-          {
-            transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
-            borderRadius: fromR,
-            boxShadow: fromShadow
-          },
-          {
-            transform: 'translate3d(0, 0, 0) scale(1, 1)',
-            borderRadius: csEnd.borderRadius,
-            boxShadow: csEnd.boxShadow
-          }
+          { transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})` },
+          { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
         ], {
-          duration: 560,
+          duration: 460,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         });
         const cleanup = () => {
