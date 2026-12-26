@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="lucid" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — ZxiruL (@Zi-exa) · Software Engineer</title>
+  <meta name="description" content="Profil bergaya terminal milik ZxiruL (@Zi-exa) — biodata ringkas, stack utama, dan proyek GitHub." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&family=Noto+Sans+Mono:wght@400..700&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const t = localStorage.getItem('rp-theme');
+      const p = localStorage.getItem('rp-palette');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (p) document.documentElement.setAttribute('data-palette', p);
+      const d = sessionStorage.getItem('rp-nav-dir');
+      if (d) { document.documentElement.dataset.navDir = d; sessionStorage.removeItem('rp-nav-dir'); }
+      if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=80" />
+</head>
+<body data-page="profile">
+  <header class="bar" role="banner">
+    <div class="bar-left">
+      <a href="index.html" id="brand-home" class="pill start" aria-label="Beranda ZxiruL (@Zi-exa)">
+        <svg class="brand-orbit zx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
+          <circle cx="17" cy="17" r="3.5" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <button type="button" id="mobile-menu-btn" class="pill start mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+
+    <nav class="pill pages" id="nav-pill" aria-label="Navigasi utama">
+      <div class="pg-lit" id="pg-lit" aria-hidden="true"></div>
+      <div class="pg-layer" id="pg-layer">
+        <a class="pg-link" href="index.html" data-page="beranda">Beranda</a>
+        <a class="pg-link" href="profile.html" data-page="profile">Profile</a>
+        <a class="pg-link" href="proyek.html" data-page="proyek">Proyek</a>
+        <a class="pg-link" href="palet.html" data-page="palet">Palet</a>
+        <a class="pg-link" href="kontak.html" data-page="kontak">Kontak</a>
+      </div>
+      <div class="pg-ink" id="pg-ink" aria-hidden="true">
+        <span>Beranda</span><span>Profile</span><span>Proyek</span><span>Palet</span><span>Kontak</span>
+      </div>
+    </nav>
+
+    <div class="bar-right">
+      <div class="pill system">
+        <a href="proyek.html" class="sys-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.8l-5.6 2.9 1.1-6.2L3 9.1l6.2-.9L12 2.5z" /></svg><span>12 Proyek</span></a>
+        <span class="sys-div"></span>
+        <button type="button" id="palette-toggle" class="icon-btn" aria-label="Pilih palet warna" aria-expanded="false" aria-controls="palette-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".8" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".8" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".8" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z" /></svg></button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Ganti mode gelap atau terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg></button>
+        <a href="kontak.html" class="ver-chip">Zi-exa</a>
+      </div>
+      <div class="bar-panel" id="palette-panel" role="dialog" aria-label="Pengaturan tema dan palet">
+        <div class="panel-head"><span class="panel-title">Tampilan &amp; Palet</span><span class="mono" style="font-size:0.75rem;color:var(--text-2);" id="panel-active-name">Lucid · Gelap</span></div>
+        <div class="seg"><button type="button" class="seg-btn" id="seg-dark">Gelap</button><button type="button" class="seg-btn" id="seg-light">Terang</button></div>
+        <div class="panel-palettes" id="panel-palettes"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler">
+    <a href="index.html" data-page="beranda">Beranda</a>
+    <a href="profile.html" data-page="profile">Profile</a>
+    <a href="proyek.html" data-page="proyek">Proyek</a>
+    <a href="palet.html" data-page="palet">Palet</a>
+    <a href="kontak.html" data-page="kontak">Kontak</a>
+  </nav>
+
+  <main class="app-window" aria-label="Jendela ~/zi-exa/profile">
+    <div class="win-bar" id="win-bar">
+      <div class="win-left">
+        <div class="win-dots">
+          <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
+          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
+        </div>
+        <span class="win-ws">WS 02/05</span>
+      </div>
+      <div class="win-center" title="Klik ganda untuk perbesar jendela">
+        <span class="win-pulse" aria-hidden="true"></span>
+        <span>~/zi-exa/profile</span>
+      </div>
+      <div class="win-right">
+        <a href="index.html" class="win-btn" title="Jendela sebelumnya" aria-label="Jendela sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <a href="proyek.html" class="win-btn" title="Jendela berikutnya" aria-label="Jendela berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <button type="button" class="win-btn" data-win-max aria-pressed="false" title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="win-body" id="win-body">
+      <div class="ff-term" id="ff-term">
+        <div class="ff-bar">
+          <div class="term-title">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>zxirul@zi-exa: ~/profile — zsh</span>
+          </div>
+          <div class="ff-tabs" role="tablist" aria-label="Mode terminal profil">
+            <button type="button" class="ff-tab active" data-ff="fetch" role="tab" aria-selected="true">whoami</button>
+            <button type="button" class="ff-tab" data-ff="bio" role="tab" aria-selected="false">cat bio.md</button>
+            <button type="button" class="ff-tab" data-ff="career" role="tab" aria-selected="false">git log --career</button>
+          </div>
+        </div>
+
+        <div class="ff-body">
+          <div class="ff-cmd">
+            <span class="prompt-path">~/zi-exa</span>
+            <span class="ff-branch">main</span>
+            <span class="prompt-sym">❯</span>
+            <span id="ff-cmd-text">whoami --verbose</span>
+          </div>
+
+          <div id="ff-view-fetch" class="ff-grid">
+            <div class="ff-ascii-wrap">
+              <pre class="ff-ascii" aria-label="ASCII logo ZX Zi-exa"><span class="ff-dim">╭─────────────────────╮</span>
+<span class="ff-dim">│</span>   ███████╗██╗  ██╗  <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>   ╚══███╔╝╚██╗██╔╝  <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>     ███╔╝  ╚███╔╝   <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>    ███╔╝   ██╔██╗   <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>   ███████╗██╔╝ ██╗  <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>   ╚══════╝╚═╝  ╚═╝  <span class="ff-dim">│</span>
+<span class="ff-dim">│</span>                     <span class="ff-dim">│</span>
+<span class="ff-dim">│</span> <span class="ff-sub"> @Zi-exa · v2026.12 </span><span class="ff-dim">│</span>
+<span class="ff-dim">│</span> <span class="ff-sub"> Software Engineer  </span><span class="ff-dim">│</span>
+<span class="ff-dim">╰─────────────────────╯</span></pre>
+              <div class="ff-quick">
+                <a href="proyek.html" class="btn accent sm">Lihat 12 Proyek &rarr;</a>
+                <a href="kontak.html" class="btn tonal sm">Kontak</a>
+              </div>
+            </div>
+
+            <div class="ff-info">
+              <div class="ff-user"><span class="u">zxirul</span><span class="at">@</span><span class="h">zi-exa</span></div>
+              <div class="ff-sep" aria-hidden="true">──────────────────────────────</div>
+
+              <div class="ff-sec">╭─ Identity (Dummy)</div>
+              <div class="ff-row" style="--fd:40ms;"><span class="ff-k">Name</span><span class="ff-v">ZxiruL <span class="muted">(Dummy — Siap Diedit)</span></span></div>
+              <div class="ff-row" style="--fd:75ms;"><span class="ff-k">Role</span><span class="ff-v">Software Engineer · Mobile, Web &amp; Bot</span></div>
+              <div class="ff-row" style="--fd:110ms;"><span class="ff-k">Location</span><span class="ff-v">Kudus, Jawa Tengah · Indonesia (WIB)</span></div>
+              <div class="ff-row" style="--fd:145ms;"><span class="ff-k">Education</span><span class="ff-v">S1 Teknik Informatika · UMK <span class="muted">(Dummy)</span></span></div>
+              <div class="ff-row" style="--fd:180ms;"><span class="ff-k">Status</span><span class="ff-v"><span class="ok">● Terbuka untuk Kolaborasi</span></span></div>
+
+              <div class="ff-sec">├─ Engineering &amp; Setup</div>
+              <div class="ff-row" style="--fd:215ms;"><span class="ff-k">Languages</span><span class="ff-v">TypeScript, PHP 8.4, JS, Python, Kotlin, CSS/GLSL</span></div>
+              <div class="ff-row" style="--fd:250ms;"><span class="ff-k">Frameworks</span><span class="ff-v">Expo React Native, Laravel 13, Node.js, Baileys</span></div>
+              <div class="ff-row" style="--fd:285ms;"><span class="ff-k">Backend</span><span class="ff-v">Supabase, PostgreSQL, FCM Push, Docker, Vite</span></div>
+              <div class="ff-row" style="--fd:320ms;"><span class="ff-k">Desktop WM</span><span class="ff-v">Windows 11 Pro · Komorebi + YASB + Starship</span></div>
+              <div class="ff-row" style="--fd:355ms;"><span class="ff-k">Editor</span><span class="ff-v">VS Code (Catppuccin Mocha) · Zen Browser</span></div>
+
+              <div class="ff-sec">╰─ Works · @Zi-exa</div>
+              <div class="ff-row last" style="--fd:390ms;"><span class="ff-k">Repo</span><span class="ff-v"><a href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer">https://github.com/Zi-exa &nearr;</a></span></div>
+              <div class="ff-row last" style="--fd:425ms;"><span class="ff-k">Stats</span><span class="ff-v">12 Public Projects · 4 ★ Stars</span></div>
+              <div class="ff-row last" style="--fd:460ms;"><span class="ff-k">Featured</span><span class="ff-v">sunan-notifier-workspace, wa-muse-bridge, track-resi</span></div>
+              <div class="ff-row last" style="--fd:495ms;"><span class="ff-k">Tools</span><span class="ff-v">LabelPrinter420B, kompres-file, dotfiles</span></div>
+              <div class="ff-row last" style="--fd:530ms;"><span class="ff-k">Uptime</span><span class="ff-v">2+ Tahun Ngoding <span class="muted">(Dummy)</span></span></div>
+
+              <div class="ff-swatches" aria-label="Blok warna palet aktif">
+                <div class="ff-swatch-row">
+                  <i style="background:var(--s3);"></i><i style="background:var(--error);"></i><i style="background:var(--success);"></i><i style="background:var(--tertiary);"></i>
+                  <i style="background:var(--accent);"></i><i style="background:var(--mark);"></i><i style="background:var(--secondary);"></i><i style="background:var(--text);"></i>
+                </div>
+                <div class="ff-swatch-row">
+                  <i style="background:var(--s4);"></i><i style="background:var(--err-c);"></i><i style="background:var(--sec-c);"></i><i style="background:var(--ter-c);"></i>
+                  <i style="background:var(--accent-c);"></i><i style="background:var(--on-accent-c);"></i><i style="background:var(--on-sec-c);"></i><i style="background:var(--text-2);"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ff-view-bio" class="ff-alt" hidden>
+            <h3># Tentang ZxiruL (@Zi-exa) — Dummy Bio</h3>
+            <p>Halo! Saya <strong>ZxiruL</strong>, Software Engineer yang fokus membangun perangkat lunak praktis yang langsung dipakai sehari-hari — mulai dari aplikasi mobile <code>sunan-notifier-workspace</code> (Expo React Native + Supabase), sistem web operasional <code>track-resi</code> (Laravel 13 &amp; Docker untuk Emza Store), hingga bot asisten grup WhatsApp <code>wa-muse-bridge</code> (Lekto).</p>
+            <p>Di luar web dan mobile, saya juga merakit utilitas thermal printer Kotlin <code>LabelPrinter420B</code>, tool klik-kanan Python <code>kompres-file</code>, serta desktop rice Windows 11 lewat <code>dotfiles</code> (Komorebi, YASB, Starship, VS Code Catppuccin Mocha, dan Zen Browser).</p>
+          </div>
+
+          <div id="ff-view-career" class="ff-alt" hidden>
+            <h3>* git log --career --oneline (Dummy + Proyek Zi-exa)</h3>
+            <div class="ff-git-row">
+              <span class="ff-git-hash">* 9f2a1c</span>
+              <span class="ff-git-date">2026</span>
+              <div class="ff-git-msg">
+                <strong>Independent Software Engineer (Dummy)</strong>
+                <span>Merilis wa-muse-bridge (Baileys + Selenium), track-resi (Laravel 13 + Docker), dan ekosistem sunan-notifier-workspace (★ 2).</span>
+              </div>
+            </div>
+            <div class="ff-git-row">
+              <span class="ff-git-hash">* 5c8e0b</span>
+              <span class="ff-git-date">2025–2026</span>
+              <div class="ff-git-msg">
+                <strong>Freelance Developer &amp; Tooling Builder (Dummy)</strong>
+                <span>Membangun LabelPrinter420B (Kotlin), perumahan-karya-barokah-sejahtera, shopeehunter-docs, kompres-file, dan dotfiles Windows 11.</span>
+              </div>
+            </div>
+            <div class="ff-git-row">
+              <span class="ff-git-hash">* 1a4d7e</span>
+              <span class="ff-git-date">2023–Kini</span>
+              <div class="ff-git-msg">
+                <strong>Mahasiswa S1 Teknik Informatika · UMK (Dummy)</strong>
+                <span>Mendalami rekayasa perangkat lunak, arsitektur aplikasi web/mobile, dan otomasi workflow desktop.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-prompt-foot" style="margin-top:auto;">
+            <span class="prompt-path">~/zi-exa</span>
+            <span class="prompt-sym">❯</span>
+            <span class="ff-cursor" aria-hidden="true"></span>
+            <span style="margin-left:auto;">Klik tab perintah di atas untuk ganti output</span>
+          </div>
+        </div>
+      </div>
+      <div class="win-foot wrap">
+        <span>ZxiruL (@Zi-exa) · Software Engineer · 2026</span>
+        <span class="mono">Alt + ←/→ geser window · Klik ganda titlebar untuk maximize</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <nav class="dock" aria-label="Tautan cepat dok">
+      <a href="index.html" class="dock-item home" data-page="beranda" aria-label="Beranda"><span class="tip">Beranda</span><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      <span class="dock-div"></span>
+      <a href="profile.html" class="dock-item" data-page="profile" aria-label="Profile"><span class="tip">Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg></a>
+      <a href="proyek.html" class="dock-item" data-page="proyek" aria-label="Proyek"><span class="tip">Proyek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M8 21h8M12 17v4"/></svg></a>
+      <a href="palet.html" class="dock-item" data-page="palet" aria-label="Palet"><span class="tip">Palet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></a>
+      <a href="kontak.html" class="dock-item" data-page="kontak" aria-label="Kontak"><span class="tip">Kontak</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></a>
+    </nav>
+    <p class="colophon">ZxiruL (@Zi-exa) · Software Engineer · 2026 · Built with Vanilla HTML, CSS &amp; JS</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=62"></script>
+</body>
+</html>

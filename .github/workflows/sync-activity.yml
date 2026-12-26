@@ -1,0 +1,49 @@
+name: Sync GitHub Activity
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'activity.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github-activity
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync GitHub activity into activity.json
+        env:
+          GH_USER: Zi-exa
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ACTIVITY_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN }}
+        run: node scripts/sync-github-activity.mjs
+
+      - name: Commit updated activity.json
+        run: |
+          if git diff --quiet activity.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity.json
+          git commit -m "chore: sync github activity [skip ci]"
+          git push

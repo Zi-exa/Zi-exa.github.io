@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="lucid" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek &amp; Arsitektur — ZxiruL (@Zi-exa) · Software Engineer</title>
+  <meta name="description" content="Kumpulan 12 proyek GitHub ZxiruL (@Zi-exa): SUNAN Notifier, Lekto WA Muse Bridge, ReturnTrack Laravel, Kompres File, LabelPrinter420B, dan Windows 11 Dotfiles." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&family=Noto+Sans+Mono:wght@400..700&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const t = localStorage.getItem('rp-theme');
+      const p = localStorage.getItem('rp-palette');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (p) document.documentElement.setAttribute('data-palette', p);
+      const d = sessionStorage.getItem('rp-nav-dir');
+      if (d) { document.documentElement.dataset.navDir = d; sessionStorage.removeItem('rp-nav-dir'); }
+      if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=80" />
+</head>
+<body data-page="proyek">
+  <header class="bar" role="banner">
+    <div class="bar-left">
+      <a href="index.html" id="brand-home" class="pill start" aria-label="Beranda ZxiruL (@Zi-exa)">
+        <svg class="brand-orbit zx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
+          <circle cx="17" cy="17" r="3.5" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <button type="button" id="mobile-menu-btn" class="pill start mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+
+    <nav class="pill pages" id="nav-pill" aria-label="Navigasi utama">
+      <div class="pg-lit" id="pg-lit" aria-hidden="true"></div>
+      <div class="pg-layer" id="pg-layer">
+        <a class="pg-link" href="index.html" data-page="beranda">Beranda</a>
+        <a class="pg-link" href="profile.html" data-page="profile">Profile</a>
+        <a class="pg-link" href="proyek.html" data-page="proyek">Proyek</a>
+        <a class="pg-link" href="palet.html" data-page="palet">Palet</a>
+        <a class="pg-link" href="kontak.html" data-page="kontak">Kontak</a>
+      </div>
+      <div class="pg-ink" id="pg-ink" aria-hidden="true">
+        <span>Beranda</span><span>Profile</span><span>Proyek</span><span>Palet</span><span>Kontak</span>
+      </div>
+    </nav>
+
+    <div class="bar-right">
+      <div class="pill system">
+        <a href="proyek.html" class="sys-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.8l-5.6 2.9 1.1-6.2L3 9.1l6.2-.9L12 2.5z" /></svg><span>12 Proyek</span></a>
+        <span class="sys-div"></span>
+        <button type="button" id="palette-toggle" class="icon-btn" aria-label="Pilih palet warna" aria-expanded="false" aria-controls="palette-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".8" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".8" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".8" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z" /></svg></button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Ganti mode gelap atau terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg></button>
+        <a href="kontak.html" class="ver-chip">Zi-exa</a>
+      </div>
+      <div class="bar-panel" id="palette-panel" role="dialog" aria-label="Pengaturan tema dan palet">
+        <div class="panel-head"><span class="panel-title">Tampilan &amp; Palet</span><span class="mono" style="font-size:0.75rem;color:var(--text-2);" id="panel-active-name">Lucid · Gelap</span></div>
+        <div class="seg"><button type="button" class="seg-btn" id="seg-dark">Gelap</button><button type="button" class="seg-btn" id="seg-light">Terang</button></div>
+        <div class="panel-palettes" id="panel-palettes"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler">
+    <a href="index.html" data-page="beranda">Beranda</a>
+    <a href="profile.html" data-page="profile">Profile</a>
+    <a href="proyek.html" data-page="proyek">Proyek</a>
+    <a href="palet.html" data-page="palet">Palet</a>
+    <a href="kontak.html" data-page="kontak">Kontak</a>
+  </nav>
+
+  <main class="app-window" aria-label="Jendela ~/zi-exa/proyek">
+    <div class="win-bar" id="win-bar">
+      <div class="win-left">
+        <div class="win-dots">
+          <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
+          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
+        </div>
+        <span class="win-ws">WS 03/05</span>
+      </div>
+      <div class="win-center" title="Klik ganda untuk perbesar jendela">
+        <span class="win-pulse" aria-hidden="true"></span>
+        <span>~/zi-exa/proyek</span>
+      </div>
+      <div class="win-right">
+        <a href="profile.html" class="win-btn" title="Jendela sebelumnya" aria-label="Jendela sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <a href="palet.html" class="win-btn" title="Jendela berikutnya" aria-label="Jendela berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <button type="button" class="win-btn" data-win-max aria-pressed="false" title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="win-body" id="win-body">
+    <section class="page-hero wrap">
+      <div class="page-hero-inner" data-rise>
+        <p class="eyebrow">Proyek · @Zi-exa</p>
+        <h1 class="display sm" data-split>12 Proyek Pilihan.</h1>
+        <p class="lede">Klik kartu proyek untuk melihat ringkasan &amp; detail.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="repo-grid" id="repo-grid" data-rise></div>
+    </section>
+
+    <section class="band wrap" id="gh-activity" aria-labelledby="gh-activity-title">
+      <div class="gh-head" data-rise>
+        <div>
+          <p class="eyebrow">Aktivitas · @Zi-exa</p>
+          <h2 class="h2" id="gh-activity-title">Aktivitas GitHub.</h2>
+        </div>
+        <div class="gh-head-actions">
+          <span class="gh-status-pill" id="gh-status-pill" aria-live="polite">
+            <span class="gh-live-dot" aria-hidden="true"></span>
+            <span id="gh-status-text">Memuat...</span>
+          </span>
+          <button type="button" class="gh-icon-btn" id="gh-refresh" title="Muat ulang aktivitas GitHub" aria-label="Muat ulang aktivitas GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <a href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer" class="gh-profile-link">@Zi-exa &nearr;</a>
+        </div>
+      </div>
+
+      <div class="gh-hub" data-rise style="--d:90ms;">
+        <article class="gh-card gh-heatmap-card" aria-label="Grafik kontribusi GitHub">
+          <div class="gh-card-top">
+            <div class="gh-contrib-summary">
+              <strong id="gh-total-contrib">—</strong>
+              <span>kontribusi dalam 1 tahun terakhir</span>
+            </div>
+            <div class="gh-mini-stats" id="gh-mini-stats">
+              <span class="gh-stat-chip"><b id="gh-stat-repos">12</b> Repo</span>
+              <span class="gh-stat-chip"><b id="gh-stat-streak">—</b> Hari Aktif</span>
+              <span class="gh-stat-chip"><b id="gh-stat-peak">—</b> Puncak/Hari</span>
+            </div>
+          </div>
+
+          <div class="gh-heatmap-scroll">
+            <div class="gh-heatmap-frame">
+              <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+              <div class="gh-grid-row">
+                <div class="gh-days" aria-hidden="true">
+                  <span>Sen</span>
+                  <span>Rab</span>
+                  <span>Jum</span>
+                </div>
+                <div class="gh-heatmap" id="gh-heatmap" role="grid" aria-label="Kalender kontribusi 52 minggu"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gh-heatmap-foot">
+            <span class="gh-cell-readout mono" id="gh-cell-readout">Arahkan kursor ke kotak untuk melihat detail hari</span>
+            <div class="gh-legend" aria-hidden="true">
+              <span>Sedikit</span>
+              <i data-lvl="0"></i>
+              <i data-lvl="1"></i>
+              <i data-lvl="2"></i>
+              <i data-lvl="3"></i>
+              <i data-lvl="4"></i>
+              <span>Banyak</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="gh-card gh-feed-card" aria-label="Feed aktivitas dan commit terbaru">
+          <div class="gh-card-top">
+            <div>
+              <h3 class="gh-card-title">Commit &amp; Aktivitas Terbaru</h3>
+              <p class="gh-card-sub" id="gh-feed-sub">Sinkron otomatis dari GitHub publik @Zi-exa</p>
+            </div>
+            <div class="gh-filter-row" id="gh-filter-row" role="tablist" aria-label="Filter aktivitas GitHub">
+              <button type="button" class="gh-filter active" data-gh-filter="all" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="gh-filter" data-gh-filter="push" role="tab" aria-selected="false">Push</button>
+              <button type="button" class="gh-filter" data-gh-filter="repo" role="tab" aria-selected="false">Repo &amp; Rilis</button>
+            </div>
+          </div>
+
+          <div class="gh-feed-list" id="gh-feed-list"></div>
+        </article>
+      </div>
+    </section>
+      <div class="win-foot wrap">
+        <span>ZxiruL (@Zi-exa) · Software Engineer · 2026</span>
+        <span class="mono">Alt + ←/→ geser window · Klik ganda titlebar untuk maximize</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <nav class="dock" aria-label="Tautan cepat dok">
+      <a href="index.html" class="dock-item home" data-page="beranda" aria-label="Beranda"><span class="tip">Beranda</span><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      <span class="dock-div"></span>
+      <a href="profile.html" class="dock-item" data-page="profile" aria-label="Profile"><span class="tip">Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg></a>
+      <a href="proyek.html" class="dock-item" data-page="proyek" aria-label="Proyek"><span class="tip">Proyek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M8 21h8M12 17v4"/></svg></a>
+      <a href="palet.html" class="dock-item" data-page="palet" aria-label="Palet"><span class="tip">Palet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></a>
+      <a href="kontak.html" class="dock-item" data-page="kontak" aria-label="Kontak"><span class="tip">Kontak</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></a>
+    </nav>
+    <p class="colophon">ZxiruL (@Zi-exa) · Software Engineer · 2026 · Built with Vanilla HTML, CSS &amp; JS</p>
+  </footer>
+
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <span class="feature-tag" id="modal-tag">2026 · Proyek</span>
+          <h3 id="modal-title" style="margin-top:8px;font-size:1.45rem;">Judul Proyek</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Tutup dialog" style="background:var(--s3);width:36px;height:36px;flex-shrink:0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <img class="modal-img" id="modal-img" src="" alt="" />
+      <p id="modal-desc" style="margin:0;color:var(--text-2);font-size:0.95rem;line-height:1.65;"></p>
+      <div class="tech-chips" id="modal-tech"></div>
+      <div class="actions">
+        <a id="modal-repo" href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer" class="btn accent sm">Buka Repositori &nearr;</a>
+        <button type="button" id="modal-copy" class="btn tonal sm">Salin URL</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=62"></script>
+</body>
+</html>
