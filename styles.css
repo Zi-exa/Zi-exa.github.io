@@ -3105,7 +3105,7 @@ html.win-minimized.win-minimizing.win-maximized main {
   visibility: visible;
   pointer-events: none;
   z-index: 80;
-  will-change: transform, opacity;
+  will-change: transform, opacity, clip-path;
 }
 
 html.win-maximized main {

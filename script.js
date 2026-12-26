@@ -2565,9 +2565,14 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
     let winMaxAnim = null;
     let winMinAnim = null;
     let minToken = 0;
+    let minStartP = 0;
+    let minEndP = 0;
     let suctionGeom = null;
     let dockHitTimer = null;
     let dockGulpTimer = null;
+
+    const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
 
     const findDockTarget = () => {
       const list = [
@@ -2609,6 +2614,43 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       const ox = Math.max(8, Math.min(92, rawOx));
       const anchorX = wr.left + (ox / 100) * wr.width;
       return { ox, dx: center.x - anchorX, dy: center.y - wr.bottom };
+    };
+
+    const sampleGenieFrame = (geom, p) => {
+      const ox = geom.ox;
+      const slice = y => {
+        const pull = smootherstep(clamp01((p * 1.46 - (1 - y) * 0.42) / 0.62)) * 0.95;
+        return {
+          l: (ox * pull).toFixed(2),
+          r: (100 - (100 - ox) * pull).toFixed(2)
+        };
+      };
+      const s0 = slice(0), s1 = slice(0.25), s2 = slice(0.5), s3 = slice(0.75), s4 = slice(1);
+      const clipPath = `polygon(${s0.l}% 0%, ${s0.r}% 0%, ${s1.r}% 25%, ${s2.r}% 50%, ${s3.r}% 75%, ${s4.r}% 100%, ${s4.l}% 100%, ${s3.l}% 75%, ${s2.l}% 50%, ${s1.l}% 25%)`;
+
+      const tx = geom.dx * smootherstep(clamp01(p / 0.52));
+      const ty = geom.dy * smootherstep(clamp01(p / 0.44));
+      const drain = smootherstep(clamp01((p - 0.12) / 0.88));
+      const sy = 1 - 0.95 * drain;
+      const sx = 1 - 0.86 * smootherstep(clamp01((p - 0.24) / 0.76));
+      const op = 1 - smootherstep(clamp01((p - 0.72) / 0.28));
+
+      return {
+        clipPath,
+        transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+        opacity: Number(op.toFixed(3))
+      };
+    };
+
+    const buildGenieKeyframes = (geom, startP, endP, wantMin, steps = 18) => {
+      const frames = [];
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const eased = wantMin ? smootherstep(u) : (1 - Math.pow(1 - u, 3.2));
+        const p = startP + (endP - startP) * eased;
+        frames.push({ offset: u, ...sampleGenieFrame(geom, p) });
+      }
+      return frames;
     };
 
     const clearSuctionInline = win => {
@@ -2670,22 +2712,24 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
             syncMaxState();
           }
           root.classList.add('win-minimized');
+          minStartP = 1; minEndP = 1;
         } else {
           root.classList.remove('win-minimized');
           if (dwRaf) { cancelAnimationFrame(dwRaf); dwRaf = null; }
           resetDw();
+          minStartP = 0; minEndP = 0;
         }
         return;
       }
 
       const token = ++minToken;
-      let fromTransform = null;
-      let fromOpacity = null;
+      let startP = isMin ? 1 : 0;
 
       if (isAnimating) {
-        const cs = getComputedStyle(win);
-        fromTransform = cs.transform && cs.transform !== 'none' ? cs.transform : 'translate3d(0, 0, 0) scale(1, 1)';
-        fromOpacity = Number.isFinite(parseFloat(cs.opacity)) ? parseFloat(cs.opacity) : 1;
+        const prog = clamp01(winMinAnim.effect?.getComputedTiming?.()?.progress ?? 1);
+        const prevWantMin = minEndP > minStartP;
+        const prevEased = prevWantMin ? smootherstep(prog) : (1 - Math.pow(1 - prog, 3.2));
+        startP = clamp01(minStartP + (minEndP - minStartP) * prevEased);
         winMinAnim.cancel();
         winMinAnim = null;
       } else {
@@ -2699,59 +2743,29 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
       const geom = suctionGeom || measureSuctionGeom(win, dockTarget);
       suctionGeom = geom;
 
+      const endP = wantMin ? 1 : 0;
+      const dist = Math.abs(endP - startP);
+      const dur = Math.max(160, Math.round((wantMin ? 520 : 540) * Math.max(0.32, dist)));
+      minStartP = startP;
+      minEndP = endP;
+
       win.style.transformOrigin = `${geom.ox.toFixed(2)}% 100%`;
       root.classList.add('win-minimizing');
 
       if (wantMin) {
         root.classList.add('win-minimized');
+        dockGulpTimer = setTimeout(() => {
+          if (token === minToken) pulseDockIcon(dockTarget, 'gulp');
+        }, Math.round(dur * 0.68));
       } else {
         root.classList.remove('win-minimized');
         if (dwRaf) { cancelAnimationFrame(dwRaf); dwRaf = null; }
         resetDw();
-        if (!isAnimating) pulseDockIcon(dockTarget, 'launch');
+        if (startP > 0.65) pulseDockIcon(dockTarget, 'launch');
       }
 
-      const dx = geom.dx;
-      const dy = geom.dy;
-      const endMinTransform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(0.06, 0.04)`;
-      let keyframes;
-      let dur;
-      let easing;
-
-      if (wantMin) {
-        dur = isAnimating ? 300 : 400;
-        easing = 'cubic-bezier(0.32, 0.02, 0.22, 1)';
-        keyframes = isAnimating
-          ? [
-              { transform: fromTransform, opacity: fromOpacity },
-              { transform: endMinTransform, opacity: 0 }
-            ]
-          : [
-              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1, offset: 0 },
-              { transform: `translate3d(${(dx * 0.22).toFixed(2)}px, ${(dy * 0.28).toFixed(2)}px, 0) scale(0.84, 0.78)`, opacity: 0.98, offset: 0.36 },
-              { transform: `translate3d(${(dx * 0.84).toFixed(2)}px, ${(dy * 0.88).toFixed(2)}px, 0) scale(0.28, 0.19)`, opacity: 0.84, offset: 0.76 },
-              { transform: endMinTransform, opacity: 0, offset: 1 }
-            ];
-        dockGulpTimer = setTimeout(() => {
-          if (token === minToken) pulseDockIcon(dockTarget, 'gulp');
-        }, Math.round(dur * 0.66));
-      } else {
-        dur = isAnimating ? 340 : 440;
-        easing = 'cubic-bezier(0.18, 0.89, 0.24, 1)';
-        keyframes = isAnimating
-          ? [
-              { transform: fromTransform, opacity: fromOpacity },
-              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 }
-            ]
-          : [
-              { transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(0.08, 0.05)`, opacity: 0, offset: 0 },
-              { transform: `translate3d(${(dx * 0.42).toFixed(2)}px, ${(dy * 0.44).toFixed(2)}px, 0) scale(0.56, 0.48)`, opacity: 0.94, offset: 0.26 },
-              { transform: `translate3d(${(dx * 0.03).toFixed(2)}px, -3px, 0) scale(1.01, 1.006)`, opacity: 1, offset: 0.72 },
-              { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1, offset: 1 }
-            ];
-      }
-
-      const anim = win.animate(keyframes, { duration: dur, easing, fill: 'both' });
+      const keyframes = buildGenieKeyframes(geom, startP, endP, wantMin, 18);
+      const anim = win.animate(keyframes, { duration: dur, easing: 'linear', fill: 'both' });
       winMinAnim = anim;
 
       anim.onfinish = () => {
@@ -2766,6 +2780,8 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
         clearSuctionInline(win);
         winMinAnim = null;
         suctionGeom = null;
+        minStartP = endP;
+        minEndP = endP;
       };
     };
 
