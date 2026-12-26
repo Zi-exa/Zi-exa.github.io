@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2026-12-26T02:58:12.995Z",
+  "generatedAt": "2026-12-26T15:14:29.062Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1855,11 +1855,20 @@
     },
     {
       "date": "2026-12-26",
-      "count": 2,
+      "count": 3,
       "level": 1
     }
   ],
   "events": [
+    {
+      "kind": "push",
+      "repo": "Zi-exa.github.io",
+      "branch": "main",
+      "count": 1,
+      "msg": "perf: GPU-composited WAAPI window open, close, and fullscreen animations",
+      "iso": "2026-12-26T15:14:13Z",
+      "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/f31da47dfab1d421a18f7829635739296f0ba1ee"
+    },
     {
       "kind": "push",
       "repo": "Zi-exa.github.io",
@@ -1902,7 +1911,7 @@
       "branch": "main",
       "count": 1,
       "msg": "Push 1 commit ke wa-muse-bridge",
-      "iso": "2026-12-25T02:43:48Z",
+      "iso": "2026-12-25T02:36:45Z",
       "url": "https://github.com/Zi-exa/wa-muse-bridge"
     },
     {
