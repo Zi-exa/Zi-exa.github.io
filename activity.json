@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2026-12-26T15:20:33.735Z",
+  "generatedAt": "2026-12-26T16:04:28.834Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1868,15 +1868,6 @@
       "msg": "fix: restore genie suction funnel animation via C2-smooth WAAPI keyframes",
       "iso": "2026-12-26T15:20:19Z",
       "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/a4767933afd4a209069cbd783637d909e4ad92fc"
-    },
-    {
-      "kind": "push",
-      "repo": "Zi-exa.github.io",
-      "branch": "main",
-      "count": 1,
-      "msg": "perf: GPU-composited WAAPI window open, close, and fullscreen animations",
-      "iso": "2026-12-26T15:14:13Z",
-      "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/f31da47dfab1d421a18f7829635739296f0ba1ee"
     },
     {
       "kind": "push",
