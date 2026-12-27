@@ -1,43 +1,8 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2026-12-26T23:54:15.359Z",
+  "generatedAt": "2026-12-27T04:50:58.406Z",
   "reposCount": 13,
   "contribs": [
-    {
-      "date": "2025-12-21",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-25",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-26",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-27",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-12-28",
       "count": 0,
@@ -1857,18 +1822,14 @@
       "date": "2026-12-26",
       "count": 4,
       "level": 1
+    },
+    {
+      "date": "2026-12-27",
+      "count": 0,
+      "level": 0
     }
   ],
   "events": [
-    {
-      "kind": "push",
-      "repo": "Zi-exa.github.io",
-      "branch": "main",
-      "count": 1,
-      "msg": "fix: restore genie suction funnel animation via C2-smooth WAAPI keyframes",
-      "iso": "2026-12-26T15:20:19Z",
-      "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/a4767933afd4a209069cbd783637d909e4ad92fc"
-    },
     {
       "kind": "repo",
       "repo": "Zi-exa.github.io",
