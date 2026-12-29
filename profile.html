@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profile — ZxiruL (@Zi-exa) · Software Engineer</title>
   <meta name="description" content="Profil bergaya terminal milik ZxiruL (@Zi-exa) — biodata ringkas, stack utama, dan proyek GitHub." />
+  <link rel="canonical" href="https://zi-exa.github.io/profile.html" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="ZxiruL (@Zi-exa)" />
+  <meta property="og:title" content="Profile — ZxiruL (@Zi-exa) · Software Engineer" />
+  <meta property="og:description" content="Profil bergaya terminal milik ZxiruL (@Zi-exa) — biodata ringkas, stack utama, dan riwayat proyek GitHub." />
+  <meta property="og:url" content="https://zi-exa.github.io/profile.html" />
+  <meta property="og:image" content="https://zi-exa.github.io/assets/hero_se_workspace.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link rel="stylesheet" href="styles.css?v=83" />
 </head>
 <body data-page="profile">
   <header class="bar" role="banner">
@@ -82,7 +90,7 @@
       <div class="win-left">
         <div class="win-dots">
           <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
-          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot min" data-win-top title="Perkecil jendela" aria-label="Perkecil jendela"></button>
           <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
         </div>
         <span class="win-ws">WS 02/05</span>
@@ -141,6 +149,7 @@
               <div class="ff-quick">
                 <a href="proyek.html" class="btn accent sm">Lihat 12 Proyek &rarr;</a>
                 <a href="kontak.html" class="btn tonal sm">Kontak</a>
+                <button type="button" id="pf-copy-summary" class="btn tonal sm">Salin Profil</button>
               </div>
             </div>
 
@@ -148,11 +157,11 @@
               <div class="ff-user"><span class="u">zxirul</span><span class="at">@</span><span class="h">zi-exa</span></div>
               <div class="ff-sep" aria-hidden="true">──────────────────────────────</div>
 
-              <div class="ff-sec">╭─ Identity (Dummy)</div>
-              <div class="ff-row" style="--fd:40ms;"><span class="ff-k">Name</span><span class="ff-v">ZxiruL <span class="muted">(Dummy — Siap Diedit)</span></span></div>
+              <div class="ff-sec">╭─ Identity</div>
+              <div class="ff-row" style="--fd:40ms;"><span class="ff-k">Name</span><span class="ff-v">ZxiruL <span class="muted">(@Zi-exa)</span></span></div>
               <div class="ff-row" style="--fd:75ms;"><span class="ff-k">Role</span><span class="ff-v">Software Engineer · Mobile, Web &amp; Bot</span></div>
               <div class="ff-row" style="--fd:110ms;"><span class="ff-k">Location</span><span class="ff-v">Kudus, Jawa Tengah · Indonesia (WIB)</span></div>
-              <div class="ff-row" style="--fd:145ms;"><span class="ff-k">Education</span><span class="ff-v">S1 Teknik Informatika · UMK <span class="muted">(Dummy)</span></span></div>
+              <div class="ff-row" style="--fd:145ms;"><span class="ff-k">Focus</span><span class="ff-v">Aplikasi Mobile, Sistem Web, Otomasi &amp; Tooling</span></div>
               <div class="ff-row" style="--fd:180ms;"><span class="ff-k">Status</span><span class="ff-v"><span class="ok">● Terbuka untuk Kolaborasi</span></span></div>
 
               <div class="ff-sec">├─ Engineering &amp; Setup</div>
@@ -164,10 +173,10 @@
 
               <div class="ff-sec">╰─ Works · @Zi-exa</div>
               <div class="ff-row last" style="--fd:390ms;"><span class="ff-k">Repo</span><span class="ff-v"><a href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer">https://github.com/Zi-exa &nearr;</a></span></div>
-              <div class="ff-row last" style="--fd:425ms;"><span class="ff-k">Stats</span><span class="ff-v">12 Public Projects · 4 ★ Stars</span></div>
+              <div class="ff-row last" style="--fd:425ms;"><span class="ff-k">Stats</span><span class="ff-v" id="pf-repo-stats">13 Public Repos · 4 ★ Stars</span></div>
               <div class="ff-row last" style="--fd:460ms;"><span class="ff-k">Featured</span><span class="ff-v">sunan-notifier-workspace, wa-muse-bridge, track-resi</span></div>
               <div class="ff-row last" style="--fd:495ms;"><span class="ff-k">Tools</span><span class="ff-v">LabelPrinter420B, kompres-file, dotfiles</span></div>
-              <div class="ff-row last" style="--fd:530ms;"><span class="ff-k">Uptime</span><span class="ff-v">2+ Tahun Ngoding <span class="muted">(Dummy)</span></span></div>
+              <div class="ff-row last" style="--fd:530ms;"><span class="ff-k">Active</span><span class="ff-v">Sejak Okt 2024 · Aktif 2026</span></div>
 
               <div class="ff-swatches" aria-label="Blok warna palet aktif">
                 <div class="ff-swatch-row">
@@ -183,35 +192,35 @@
           </div>
 
           <div id="ff-view-bio" class="ff-alt" hidden>
-            <h3># Tentang ZxiruL (@Zi-exa) — Dummy Bio</h3>
+            <h3># Tentang ZxiruL (@Zi-exa)</h3>
             <p>Halo! Saya <strong>ZxiruL</strong>, Software Engineer yang fokus membangun perangkat lunak praktis yang langsung dipakai sehari-hari — mulai dari aplikasi mobile <code>sunan-notifier-workspace</code> (Expo React Native + Supabase), sistem web operasional <code>track-resi</code> (Laravel 13 &amp; Docker untuk Emza Store), hingga bot asisten grup WhatsApp <code>wa-muse-bridge</code> (Lekto).</p>
             <p>Di luar web dan mobile, saya juga merakit utilitas thermal printer Kotlin <code>LabelPrinter420B</code>, tool klik-kanan Python <code>kompres-file</code>, serta desktop rice Windows 11 lewat <code>dotfiles</code> (Komorebi, YASB, Starship, VS Code Catppuccin Mocha, dan Zen Browser).</p>
           </div>
 
           <div id="ff-view-career" class="ff-alt" hidden>
-            <h3>* git log --career --oneline (Dummy + Proyek Zi-exa)</h3>
+            <h3>* git log --career --oneline</h3>
             <div class="ff-git-row">
               <span class="ff-git-hash">* 9f2a1c</span>
               <span class="ff-git-date">2026</span>
               <div class="ff-git-msg">
-                <strong>Independent Software Engineer (Dummy)</strong>
-                <span>Merilis wa-muse-bridge (Baileys + Selenium), track-resi (Laravel 13 + Docker), dan ekosistem sunan-notifier-workspace (★ 2).</span>
+                <strong>Independent Software Engineer</strong>
+                <span>Merilis wa-muse-bridge (Baileys + Selenium), track-resi (Laravel 13 + Docker), Zi-exa.github.io, dan ekosistem sunan-notifier-workspace (★ 2).</span>
               </div>
             </div>
             <div class="ff-git-row">
               <span class="ff-git-hash">* 5c8e0b</span>
               <span class="ff-git-date">2025–2026</span>
               <div class="ff-git-msg">
-                <strong>Freelance Developer &amp; Tooling Builder (Dummy)</strong>
+                <strong>Full-Stack &amp; Tooling Builder</strong>
                 <span>Membangun LabelPrinter420B (Kotlin), perumahan-karya-barokah-sejahtera, shopeehunter-docs, kompres-file, dan dotfiles Windows 11.</span>
               </div>
             </div>
             <div class="ff-git-row">
               <span class="ff-git-hash">* 1a4d7e</span>
-              <span class="ff-git-date">2023–Kini</span>
+              <span class="ff-git-date">2024–Kini</span>
               <div class="ff-git-msg">
-                <strong>Mahasiswa S1 Teknik Informatika · UMK (Dummy)</strong>
-                <span>Mendalami rekayasa perangkat lunak, arsitektur aplikasi web/mobile, dan otomasi workflow desktop.</span>
+                <strong>Software Engineering &amp; Open-Source (@Zi-exa)</strong>
+                <span>Mendalami rekayasa perangkat lunak, arsitektur aplikasi web/mobile, integrasi bot, dan otomasi workflow desktop.</span>
               </div>
             </div>
           </div>
@@ -244,6 +253,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=64"></script>
+  <script src="script.js?v=65"></script>
 </body>
 </html>

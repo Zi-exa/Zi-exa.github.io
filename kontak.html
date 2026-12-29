@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kontak &amp; Kolaborasi — ZxiruL (@Zi-exa) · Software Engineer</title>
-  <meta name="description" content="Hubungi Software Engineer ZxiruL (@Zi-exa) untuk peluang full-time, arsitektur backend, atau proyek full-stack." />
+  <meta name="description" content="Hubungi ZxiruL (@Zi-exa) untuk kolaborasi pengembangan aplikasi mobile Expo React Native, web Laravel 13, bot WhatsApp, maupun utilitas desktop." />
+  <link rel="canonical" href="https://zi-exa.github.io/kontak.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZxiruL (@Zi-exa)" />
+  <meta property="og:title" content="Kontak &amp; Kolaborasi — ZxiruL (@Zi-exa)" />
+  <meta property="og:description" content="Kirim pesan kolaborasi langsung ke ZxiruL (@Zi-exa) untuk proyek mobile, web Laravel, bot otomasi, dan open-source." />
+  <meta property="og:url" content="https://zi-exa.github.io/kontak.html" />
+  <meta property="og:image" content="https://zi-exa.github.io/assets/hero_se_workspace.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link rel="stylesheet" href="styles.css?v=83" />
 </head>
 <body data-page="kontak">
   <header class="bar" role="banner">
@@ -82,7 +90,7 @@
       <div class="win-left">
         <div class="win-dots">
           <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
-          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot min" data-win-top title="Perkecil jendela" aria-label="Perkecil jendela"></button>
           <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
         </div>
         <span class="win-ws">WS 05/05</span>
@@ -109,7 +117,7 @@
         <p class="eyebrow">Mari Berdiskusi · Zi-exa</p>
         <h1 class="display sm" data-split>Ingin berkolaborasi membangun aplikasi mobile, web, atau otomasi?</h1>
         <p class="lede">
-          Siapkan pesan kolaborasi di bawah untuk diskusi pengembangan aplikasi mobile, web, bot otomasi, maupun sistem bisnis.
+          Kirim pesan langsung melalui GitHub atau salin draf terformat untuk diskusi pengembangan aplikasi mobile, web Laravel, bot WhatsApp, maupun proyek open-source.
         </p>
       </div>
     </section>
@@ -142,35 +150,48 @@
               <textarea id="c-msg" name="message" placeholder="Ceritakan aplikasi mobile, web Laravel, bot WhatsApp, atau kolaborasi yang ingin dibuat..." required></textarea>
             </div>
             <div class="actions">
-              <button type="submit" class="btn accent" id="submit-contact">Salin Pesan Kolaborasi</button>
+              <button type="submit" class="btn accent" id="submit-contact">Kirim via GitHub &nearr;</button>
+              <button type="button" class="btn tonal" id="copy-draft-btn">Salin Draft</button>
             </div>
           </form>
+
+          <div class="contact-channels" aria-label="Kanal kontak langsung">
+            <a href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer" class="cc-chip">
+              <span>GitHub</span><strong>@Zi-exa &nearr;</strong>
+            </a>
+            <a href="https://github.com/Zi-exa/Zi-exa.github.io/issues/new" target="_blank" rel="noopener noreferrer" class="cc-chip">
+              <span>Pesan Cepat</span><strong>Buka Diskusi &nearr;</strong>
+            </a>
+            <button type="button" class="cc-chip" id="copy-handle-btn">
+              <span>Salin Link</span><strong>zi-exa.github.io</strong>
+            </button>
+          </div>
         </div>
 
-        <div class="term" aria-label="Terminal profil ZxiruL interaktif">
+        <div class="term" aria-label="Terminal ketersediaan dan kanal kontak ZxiruL">
           <div class="term-bar">
             <div class="term-title">
               <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>kitty — zxirul@zi-exa:~/portfolio</span>
+              <span>kitty — zxirul@zi-exa:~/kontak</span>
             </div>
-            <button type="button" class="btn tonal sm" id="term-copy">Salin</button>
+            <button type="button" class="btn tonal sm" id="term-copy">Salin Link</button>
           </div>
           <div class="term-body" id="term-output">
-            <div class="cmd-line"><span class="prompt-path">~/zi-exa</span><span class="prompt-sym">❯</span><span class="cmd-text">whoami --verbose</span></div>
-            <div class="cmd-out"><strong>ZxiruL (@Zi-exa)</strong> · Software Engineer
-Repo     : https://github.com/Zi-exa
-Fokus    : TypeScript, Expo React Native, Laravel, Node.js, Python, Kotlin
-Proyek   : <strong>12 proyek publik · 4 stars</strong></div>
-            <div class="cmd-line"><span class="prompt-path">~/zi-exa</span><span class="prompt-sym">❯</span><span class="cmd-text">ls -1 featured/</span></div>
-            <div class="cmd-out">sunan-notifier-workspace/   # Expo RN + Supabase (★ 2)
-wa-muse-bridge/             # Lekto WhatsApp Bot (Baileys)
-track-resi/                 # ReturnTrack Emza Store (Laravel 13)
-dotfiles/                   # Windows 11 Komorebi + YASB</div>
+            <div class="cmd-line"><span class="prompt-path">~/kontak</span><span class="prompt-sym">❯</span><span class="cmd-text">status --availability</span></div>
+            <div class="cmd-out"><strong>Status   :</strong> Terbuka untuk proyek &amp; kolaborasi (2026)
+Zona     : WIB (UTC+7 · Indonesia)
+Respon   : Biasanya &lt; 24 jam lewat notifikasi GitHub
+Kanal    : https://github.com/Zi-exa</div>
+            <div class="cmd-line"><span class="prompt-path">~/kontak</span><span class="prompt-sym">❯</span><span class="cmd-text">ls -1 services/</span></div>
+            <div class="cmd-out">01_mobile_app/    # Expo React Native + Supabase + FCM
+02_web_system/    # Laravel 13 + PostgreSQL/MySQL + Docker
+03_bot_otomasi/   # WhatsApp Baileys, Selenium &amp; Python CLI
+04_desktop_tools/ # Kotlin Thermal Printer &amp; Win11 Rice</div>
           </div>
           <div class="term-quick" aria-label="Perintah cepat terminal">
+            <button type="button" class="term-pill" data-cmd="channels">contact --channels</button>
             <button type="button" class="term-pill" data-cmd="stack">cat stack.json</button>
             <button type="button" class="term-pill" data-cmd="exp">git log --repos</button>
-            <button type="button" class="term-pill" data-cmd="awards">ls -la all-12/</button>
             <button type="button" class="term-pill" data-cmd="clear">reset</button>
           </div>
         </div>
@@ -190,7 +211,7 @@ dotfiles/                   # Windows 11 Komorebi + YASB</div>
         </details>
         <details class="acc">
           <summary>Di mana bisa mengunduh atau mencoba proyek-proyek tersebut?</summary>
-          <div class="acc-body">Seluruh 12 proyek publik tersedia di <a href="https://github.com/Zi-exa?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">@Zi-exa</a>, termasuk rilis APK publik untuk SUNAN Notifier di <code>sunan-notifier-releases</code>.</div>
+          <div class="acc-body">Seluruh proyek publik tersedia di <a href="https://github.com/Zi-exa?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">@Zi-exa</a>, termasuk rilis APK publik untuk SUNAN Notifier di <code>sunan-notifier-releases</code>.</div>
         </details>
         <details class="acc">
           <summary>Apakah terbuka untuk kolaborasi proyek aplikasi, bot, atau web bisnis?</summary>
@@ -218,6 +239,6 @@ dotfiles/                   # Windows 11 Komorebi + YASB</div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=64"></script>
+  <script src="script.js?v=65"></script>
 </body>
 </html>

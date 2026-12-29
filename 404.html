@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="lucid" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Halaman Tidak Ditemukan · ZxiruL (@Zi-exa)</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&family=Noto+Sans+Mono:wght@400..700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      const t = localStorage.getItem('rp-theme');
+      const p = localStorage.getItem('rp-palette');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (p) document.documentElement.setAttribute('data-palette', p);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=83" />
+  <style>
+    body.err-page {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .err-card {
+      width: min(560px, 100%);
+      background: var(--s1);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 46%, var(--line));
+      border-radius: 28px;
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+    }
+    .err-code {
+      font-family: 'Fredoka', var(--font-sans);
+      font-size: clamp(3.4rem, 11vw, 5.2rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      margin: 0;
+    }
+    .err-cmd {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--s2);
+      border: 1px solid var(--line);
+      color: var(--text-2);
+      overflow-x: auto;
+    }
+    .err-cmd b { color: var(--error); }
+    .err-copy {
+      margin: 0;
+      color: var(--text-2);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body class="err-page">
+  <section class="err-card" aria-labelledby="err-title">
+    <p class="eyebrow" style="margin:0;">~/zi-exa · status 404</p>
+    <h1 class="err-code" id="err-title">404</h1>
+    <div class="err-cmd">
+      ❯ open <span id="err-path">/unknown</span><br />
+      <b>error:</b> path tidak ditemukan di workspace ZxiruL (@Zi-exa)
+    </div>
+    <p class="err-copy">Halaman yang kamu cari mungkin sudah dipindahkan atau URL-nya salah ketik. Kembali ke Beranda atau jelajahi katalog proyek langsung dari sini.</p>
+    <div class="actions" style="margin-top:4px;">
+      <a href="/index.html" class="btn accent">Kembali ke Beranda &rarr;</a>
+      <a href="/proyek.html" class="btn tonal">Lihat 12 Proyek</a>
+    </div>
+  </section>
+  <script>
+    const el = document.getElementById('err-path');
+    if (el) el.textContent = window.location.pathname || '/';
+  </script>
+</body>
+</html>

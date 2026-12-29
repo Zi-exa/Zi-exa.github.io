@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyek &amp; Arsitektur — ZxiruL (@Zi-exa) · Software Engineer</title>
-  <meta name="description" content="Kumpulan 12 proyek GitHub ZxiruL (@Zi-exa): SUNAN Notifier, Lekto WA Muse Bridge, ReturnTrack Laravel, Kompres File, LabelPrinter420B, dan Windows 11 Dotfiles." />
+  <meta name="description" content="Kumpulan 12 proyek pilihan GitHub ZxiruL (@Zi-exa): SUNAN Notifier, Lekto WA Muse Bridge, ReturnTrack Laravel, Kompres File, LabelPrinter420B, dan Windows 11 Dotfiles." />
+  <link rel="canonical" href="https://zi-exa.github.io/proyek.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZxiruL (@Zi-exa)" />
+  <meta property="og:title" content="12 Proyek Pilihan — ZxiruL (@Zi-exa)" />
+  <meta property="og:description" content="Katalog lengkap 12 proyek pilihan ZxiruL (@Zi-exa) beserta filter kategori, detail arsitektur, dan aktivitas GitHub live." />
+  <meta property="og:url" content="https://zi-exa.github.io/proyek.html" />
+  <meta property="og:image" content="https://zi-exa.github.io/assets/hero_se_workspace.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link rel="stylesheet" href="styles.css?v=83" />
 </head>
 <body data-page="proyek">
   <header class="bar" role="banner">
@@ -82,7 +90,7 @@
       <div class="win-left">
         <div class="win-dots">
           <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
-          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot min" data-win-top title="Perkecil jendela" aria-label="Perkecil jendela"></button>
           <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
         </div>
         <span class="win-ws">WS 03/05</span>
@@ -108,11 +116,25 @@
       <div class="page-hero-inner" data-rise>
         <p class="eyebrow">Proyek · @Zi-exa</p>
         <h1 class="display sm" data-split>12 Proyek Pilihan.</h1>
-        <p class="lede">Klik kartu proyek untuk melihat ringkasan &amp; detail.</p>
+        <p class="lede">Filter berdasarkan kategori atau cari teknologi tertentu, lalu klik kartu untuk melihat detail &amp; metrik proyek.</p>
       </div>
     </section>
 
     <section class="wrap">
+      <div class="repo-toolbar" data-rise>
+        <div class="repo-filters" id="repo-filters" role="tablist" aria-label="Filter kategori proyek">
+          <button type="button" class="repo-fbtn active" data-cat="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="repo-fbtn" data-cat="mobile" role="tab" aria-selected="false">Mobile</button>
+          <button type="button" class="repo-fbtn" data-cat="web" role="tab" aria-selected="false">Web</button>
+          <button type="button" class="repo-fbtn" data-cat="bot" role="tab" aria-selected="false">Bot &amp; Otomasi</button>
+          <button type="button" class="repo-fbtn" data-cat="desktop" role="tab" aria-selected="false">Desktop &amp; CLI</button>
+        </div>
+        <div class="repo-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="repo-search" class="repo-search" placeholder="Cari proyek, bahasa, atau stack..." aria-label="Cari proyek" autocomplete="off" />
+          <span class="repo-count mono" id="repo-count">12/12</span>
+        </div>
+      </div>
       <div class="repo-grid" id="repo-grid" data-rise></div>
     </section>
 
@@ -142,7 +164,7 @@
               <span>kontribusi dalam 1 tahun terakhir</span>
             </div>
             <div class="gh-mini-stats" id="gh-mini-stats">
-              <span class="gh-stat-chip"><b id="gh-stat-repos">12</b> Repo</span>
+              <span class="gh-stat-chip"><b id="gh-stat-repos">13</b> Repo</span>
               <span class="gh-stat-chip"><b id="gh-stat-streak">—</b> Hari Aktif</span>
               <span class="gh-stat-chip"><b id="gh-stat-peak">—</b> Puncak/Hari</span>
             </div>
@@ -224,16 +246,18 @@
         </button>
       </div>
       <img class="modal-img" id="modal-img" src="" alt="" />
+      <div class="modal-metrics" id="modal-metrics"></div>
       <p id="modal-desc" style="margin:0;color:var(--text-2);font-size:0.95rem;line-height:1.65;"></p>
       <div class="tech-chips" id="modal-tech"></div>
       <div class="actions">
         <a id="modal-repo" href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer" class="btn accent sm">Buka Repositori &nearr;</a>
+        <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn tonal sm" hidden>Rilis / Demo &nearr;</a>
         <button type="button" id="modal-copy" class="btn tonal sm">Salin URL</button>
       </div>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=64"></script>
+  <script src="script.js?v=65"></script>
 </body>
 </html>

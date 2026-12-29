@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistem Palet — ZxiruL (@Zi-exa) · Software Engineer</title>
-  <meta name="description" content="Pilih skema warna editor favorit Anda (Lucid, Catppuccin, Gruvbox, Nightfox, Nord, Tokyo Night) dengan transisi melingkar." />
+  <meta name="description" content="Pilih skema warna editor favorit Anda (Lucid, Catppuccin, Gruvbox, Nightfox, Nord, Tokyo Night) lengkap dengan wallpaper otomatis dan token warna aktif." />
+  <link rel="canonical" href="https://zi-exa.github.io/palet.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZxiruL (@Zi-exa)" />
+  <meta property="og:title" content="Sistem Palet — ZxiruL (@Zi-exa)" />
+  <meta property="og:description" content="6 skema warna editor (gelap &amp; terang) lengkap dengan wallpaper tersinkron dan inspektor token CSS." />
+  <meta property="og:url" content="https://zi-exa.github.io/palet.html" />
+  <meta property="og:image" content="https://zi-exa.github.io/assets/hero_se_workspace.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e1415'/%3E%3Cpath d='M5.5 10.5H14.8L5.5 21.5H14.8M18.2 10.5L26.5 21.5M26.5 10.5L18.2 21.5' fill='none' stroke='%2300f0ff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link rel="stylesheet" href="styles.css?v=83" />
 </head>
 <body data-page="palet">
   <header class="bar" role="banner">
@@ -82,7 +90,7 @@
       <div class="win-left">
         <div class="win-dots">
           <a href="index.html" class="win-dot close" title="Ke Beranda" aria-label="Ke Beranda"></a>
-          <button type="button" class="win-dot min" data-win-top title="Gulir ke atas" aria-label="Gulir ke atas"></button>
+          <button type="button" class="win-dot min" data-win-top title="Perkecil jendela" aria-label="Perkecil jendela"></button>
           <button type="button" class="win-dot max" data-win-max title="Perbesar / Pulihkan jendela" aria-label="Perbesar atau pulihkan jendela"></button>
         </div>
         <span class="win-ws">WS 04/05</span>
@@ -106,11 +114,18 @@
     <div class="win-body" id="win-body">
     <section class="page-hero wrap">
       <div class="page-hero-inner" data-rise>
-        <p class="eyebrow">Skema Warna Editor</p>
+        <p class="eyebrow">Skema Warna &amp; Wallpaper</p>
         <h1 class="display sm" data-split>Pakai palet editor favorit Anda.</h1>
         <p class="lede">
-          Terinspirasi dari Lucid — pilih salah satu dari 6 skema warna developer populer (Lucid, Catppuccin, Gruvbox, Nightfox, Nord, Tokyo Night) dan pilihan Anda tersimpan di seluruh halaman.
+          Pilih salah satu dari 6 skema warna developer (Lucid, Catppuccin, Gruvbox, Nightfox, Nord, Tokyo Night) — warna antarmuka dan wallpaper desktop ikut berubah otomatis di seluruh halaman.
         </p>
+        <div class="pal-mode-bar" role="group" aria-label="Uji mode gelap atau terang">
+          <div class="seg pal-inline-seg">
+            <button type="button" class="seg-btn" id="pal-page-dark">Mode Gelap</button>
+            <button type="button" class="seg-btn" id="pal-page-light">Mode Terang</button>
+          </div>
+          <span class="pal-active-pill mono" id="pal-page-status">Lucid · Gelap</span>
+        </div>
       </div>
     </section>
 
@@ -119,8 +134,11 @@
         <div class="pal-tiles" id="pal-tiles"></div>
         <div class="roles-card">
           <div class="roles-head">
-            <strong>Token Warna Aktif</strong>
-            <span>Klik untuk salin hex</span>
+            <div>
+              <strong>Token Warna Aktif</strong>
+              <span class="roles-sub">Klik baris untuk salin hex</span>
+            </div>
+            <button type="button" class="pal-copy-css" id="pal-copy-css" title="Salin seluruh CSS variables palet aktif">Salin CSS</button>
           </div>
           <div id="roles-list"></div>
         </div>
@@ -129,15 +147,15 @@
       <div class="pal-sandbox" data-rise>
         <article class="sb-card primary">
           <h3>Primary Container</h3>
-          <p>Menandai layanan aktif, status health OK, serta kartu kalender hari ini.</p>
+          <p>Menandai tab navigasi aktif, tombol utama, kartu kalender hari ini, dan indikator live GitHub.</p>
         </article>
         <article class="sb-card secondary">
           <h3>Secondary Container</h3>
-          <p>Menandai kontrol filter proyek, toggle mode, dan kategori aktif.</p>
+          <p>Menandai filter kategori proyek, toggle mode gelap/terang, serta badge status interaktif.</p>
         </article>
         <article class="sb-card tertiary">
           <h3>Tertiary Container</h3>
-          <p>Menandai metrik SLA, statistik layanan produksi, dan prompt terminal.</p>
+          <p>Menandai highlight terminal profil, statistik kontribusi, dan aksen pada widget desktop.</p>
         </article>
       </div>
     </section>
@@ -161,6 +179,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=64"></script>
+  <script src="script.js?v=65"></script>
 </body>
 </html>

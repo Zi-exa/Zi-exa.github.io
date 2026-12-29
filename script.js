@@ -801,120 +801,198 @@
     {
       name: 'wa-muse-bridge',
       title: 'Lekto — WA Muse Bridge',
+      cat: 'bot',
       desc: 'Bot asisten grup WhatsApp ke Muse (Chromium/CLI).',
       detail: 'Bot grup WhatsApp berbasis Node.js & Baileys yang menghubungkan pesan dan berkas ke Muse, lengkap dengan skill ringkas-file dan humanisasi-file.',
       lang: 'JavaScript', color: '#f1e05a', updated: 'Des 2026', stars: 0,
       img: 'assets/project_lekto.jpg',
+      metrics: [
+        { val: 'Baileys', label: 'WA Bridge Engine' },
+        { val: 'Node + Py', label: 'Skill Pipeline' },
+        { val: 'Aktif', label: 'Des 2026' }
+      ],
       tech: ['Node.js', 'Baileys', 'Python', 'Selenium'],
       url: 'https://github.com/Zi-exa/wa-muse-bridge'
     },
     {
       name: 'track-resi',
       title: 'ReturnTrack — Emza Store',
+      cat: 'web',
       desc: 'Web Laravel untuk tracking & scan retur TikTok Shop.',
       detail: 'Aplikasi web Laravel 13 untuk mencatat dan memverifikasi paket retur Emza Store lewat impor XLSX/CSV Seller Center dan scan barcode.',
       lang: 'PHP', color: '#8993be', updated: 'Des 2026', stars: 0,
       img: 'assets/project_trackresi.jpg',
+      metrics: [
+        { val: 'Laravel 13', label: 'PHP 8.4 + Docker' },
+        { val: '2 Jalur', label: 'Impor XLSX / CSV' },
+        { val: 'Barcode', label: 'Verifikasi Scan' }
+      ],
       tech: ['PHP 8.4', 'Laravel 13', 'PhpSpreadsheet', 'Docker'],
       url: 'https://github.com/Zi-exa/track-resi'
     },
     {
       name: 'sunan-notifier-workspace',
       title: 'SUNAN Notifier Workspace',
+      cat: 'mobile',
       desc: 'Workspace aplikasi notifikasi tugas & presensi UMK.',
       detail: 'Workspace utama SUNAN Notifier yang menggabungkan submodule aplikasi mobile, Supabase Edge Functions + PostgreSQL, dan halaman unduh web.',
       lang: 'TypeScript', color: '#3178c6', updated: 'Okt 2026', stars: 2,
       img: 'assets/project_sunan.jpg',
+      metrics: [
+        { val: '★ 2', label: 'GitHub Stars' },
+        { val: 'Supabase', label: 'Edge + Postgres' },
+        { val: 'FCM Push', label: 'Quiet Hours WIB' }
+      ],
       tech: ['TypeScript', 'Expo RN', 'Supabase', 'FCM Push'],
-      url: 'https://github.com/Zi-exa/sunan-notifier-workspace'
+      url: 'https://github.com/Zi-exa/sunan-notifier-workspace',
+      demoUrl: 'https://github.com/Zi-exa/sunan-notifier-releases/releases',
+      demoLabel: 'Unduh APK ↗'
     },
     {
       name: 'sunan-notifier-mobile',
       title: 'SUNAN Notifier Mobile',
+      cat: 'mobile',
       desc: 'Aplikasi mobile pengingat tugas, kuis & presensi UMK.',
       detail: 'Aplikasi mobile Expo React Native untuk pengingat tugas baru, deadline H-1/hari-H, dan presensi SUNAN UMK dengan dukungan quiet hours WIB.',
       lang: 'TypeScript', color: '#3178c6', updated: 'Okt 2026', stars: 0,
       img: 'assets/project_sunan.jpg',
+      metrics: [
+        { val: 'Expo RN', label: 'Android Native' },
+        { val: 'H-1 / H-0', label: 'Alarm Deadline' },
+        { val: 'EAS', label: 'OTA Update' }
+      ],
       tech: ['TypeScript', 'Expo', 'React Native', 'EAS Update'],
-      url: 'https://github.com/Zi-exa/sunan-notifier-mobile'
+      url: 'https://github.com/Zi-exa/sunan-notifier-mobile',
+      demoUrl: 'https://github.com/Zi-exa/sunan-notifier-releases/releases',
+      demoLabel: 'Rilis APK ↗'
     },
     {
       name: 'sunan-notifier-releases',
       title: 'SUNAN Notifier Releases',
+      cat: 'mobile',
       desc: 'Rilis APK publik & manifest update SUNAN Notifier.',
       detail: 'Kanal distribusi file APK dan manifest pembaruan otomatis aplikasi SUNAN Notifier melalui GitHub Releases.',
       lang: 'Releases', color: '#83d2e3', updated: 'Okt 2026', stars: 0,
-      img: '',
+      img: 'assets/project_chronos.jpg',
+      metrics: [
+        { val: 'APK', label: 'Distribusi Publik' },
+        { val: 'JSON', label: 'Manifest Update' },
+        { val: 'GitHub', label: 'Releases CDN' }
+      ],
       tech: ['GitHub Releases', 'Android APK', 'JSON Manifest'],
-      url: 'https://github.com/Zi-exa/sunan-notifier-releases'
+      url: 'https://github.com/Zi-exa/sunan-notifier-releases',
+      demoUrl: 'https://github.com/Zi-exa/sunan-notifier-releases/releases',
+      demoLabel: 'Unduh Rilis APK ↗'
     },
     {
       name: 'LabelPrinter420B',
       title: 'LabelPrinter420B',
+      cat: 'desktop',
       desc: 'Utilitas cetak label printer thermal 420B (Kotlin).',
       detail: 'Utilitas berbasis Kotlin untuk mengelola dan mencetak label pengiriman pada printer thermal seri 420B.',
       lang: 'Kotlin', color: '#a97bff', updated: 'Sep 2026', stars: 0,
-      img: '',
+      img: 'assets/project_veritas.jpg',
+      metrics: [
+        { val: 'Kotlin', label: 'Bahasa Utama' },
+        { val: '420B', label: 'Thermal Printer' },
+        { val: 'Logistik', label: 'Cetak Resi Cepat' }
+      ],
       tech: ['Kotlin', 'Thermal 420B', 'Print Utility'],
       url: 'https://github.com/Zi-exa/LabelPrinter420B'
     },
     {
       name: 'perumahan-karya-barokah-sejahtera',
       title: 'PT Karya Barokah Sejahtera',
+      cat: 'web',
       desc: 'Website profil & katalog perumahan.',
       detail: 'Website profil dan katalog properti PT Karya Barokah Sejahtera yang menampilkan tipe unit, lokasi, dan kontak pemasaran.',
       lang: 'HTML', color: '#e34c26', updated: 'Mei 2026', stars: 0,
-      img: '',
+      img: 'assets/project_nexus.jpg',
+      metrics: [
+        { val: 'Web', label: 'Company Profile' },
+        { val: 'Katalog', label: 'Tipe Unit Properti' },
+        { val: 'Responsif', label: 'Mobile & Desktop' }
+      ],
       tech: ['HTML5', 'CSS3', 'Responsive Web'],
       url: 'https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera'
     },
     {
       name: 'shopeehunter-docs',
       title: 'ShopeeHunter Docs',
+      cat: 'bot',
       desc: 'Dokumentasi & baseline implementasi ShopeeHunter.',
       detail: 'Dokumentasi arsitektur dan baseline implementasi awal proyek ShopeeHunter berbasis Python.',
       lang: 'Python', color: '#3572a5', updated: 'Mei 2026', stars: 0,
-      img: '',
+      img: 'assets/project_chronos.jpg',
+      metrics: [
+        { val: 'Python', label: 'Otomasi & Riset' },
+        { val: 'Docs', label: 'Arsitektur Baseline' },
+        { val: 'Mei 2026', label: 'Iterasi Awal' }
+      ],
       tech: ['Python', 'Docs', 'Baseline'],
       url: 'https://github.com/Zi-exa/shopeehunter-docs'
     },
     {
       name: 'dotfiles',
       title: 'Windows 11 Dotfiles',
+      cat: 'desktop',
       desc: 'Setup rice Windows 11: Komorebi, YASB & Starship.',
       detail: 'Konfigurasi personal Windows 11 Pro bergaya tiling WM menggunakan Komorebi, YASB, Starship, WHKD, FlowLauncher, dan CAVA.',
       lang: 'CSS', color: '#66c2a5', updated: 'Mar 2026', stars: 0,
       img: 'assets/project_dotfiles.jpg',
+      metrics: [
+        { val: 'Win 11', label: 'Tiling WM Setup' },
+        { val: 'CSS/GLSL', label: 'YASB + Shader' },
+        { val: '6 Tools', label: 'Komorebi · Starship' }
+      ],
       tech: ['CSS', 'GLSL', 'PowerShell', 'Komorebi'],
       url: 'https://github.com/Zi-exa/dotfiles'
     },
     {
       name: 'kompres-file',
       title: 'Kompres File',
+      cat: 'desktop',
       desc: 'Kompresi video & foto via klik kanan Windows.',
       detail: 'Tool Python ringan untuk mengompresi video dan foto langsung dari Windows Context Menu tanpa aplikasi berat.',
       lang: 'Python', color: '#3572a5', updated: 'Mar 2026', stars: 0,
-      img: 'assets/project_dotfiles.jpg',
+      img: 'assets/project_veritas.jpg',
+      metrics: [
+        { val: '1-Klik', label: 'Context Menu' },
+        { val: 'Python', label: 'Media CLI' },
+        { val: 'Foto/Vid', label: 'Kompresi Ringan' }
+      ],
       tech: ['Python', 'Context Menu', 'Media CLI'],
       url: 'https://github.com/Zi-exa/kompres-file'
     },
     {
       name: 'vscode-island-catputtcin-mocca',
       title: 'VS Code Catppuccin Mocha',
+      cat: 'desktop',
       desc: 'Tema & tata letak VS Code Island Catppuccin Mocha.',
       detail: 'Kustomisasi layout island dan skema warna Catppuccin Mocha untuk Visual Studio Code.',
       lang: 'Theme', color: '#b3d0a8', updated: 'Mar 2026', stars: 0,
-      img: 'assets/project_dotfiles.jpg',
+      img: 'assets/project_nexus.jpg',
+      metrics: [
+        { val: 'VS Code', label: 'Island Layout' },
+        { val: 'Mocha', label: 'Catppuccin Theme' },
+        { val: 'Custom UI', label: 'Minimalist Rice' }
+      ],
       tech: ['VS Code', 'Catppuccin Mocha', 'Custom UI'],
       url: 'https://github.com/Zi-exa/vscode-island-catputtcin-mocca'
     },
     {
       name: 'zen-browser',
       title: 'Zen Browser CSS',
+      cat: 'desktop',
       desc: 'Tema minimalis userChrome CSS untuk Zen Browser.',
       detail: 'Kustomisasi userChrome CSS agar tampilan Zen Browser selaras dengan desktop minimalis dan tema Catppuccin.',
       lang: 'CSS', color: '#66c2a5', updated: 'Mar 2026', stars: 0,
       img: 'assets/project_dotfiles.jpg',
+      metrics: [
+        { val: 'Zen', label: 'userChrome CSS' },
+        { val: 'Minimal', label: 'Chrome Ringkas' },
+        { val: 'Synced', label: 'Selaras Dotfiles' }
+      ],
       tech: ['CSS', 'Zen Browser', 'userChrome'],
       url: 'https://github.com/Zi-exa/zen-browser'
     }
@@ -940,7 +1018,9 @@
     $('#modal-desc').textContent = repo.detail || repo.desc;
     const metricsEl = $('#modal-metrics');
     if (metricsEl) {
-      metricsEl.innerHTML = (repo.metrics || []).map(m => `
+      const list = repo.metrics || [];
+      metricsEl.style.display = list.length ? '' : 'none';
+      metricsEl.innerHTML = list.map(m => `
         <div class="metric-box">
           <strong>${m.val}</strong>
           <span>${m.label}</span>
@@ -950,6 +1030,16 @@
     $('#modal-tech').innerHTML = (repo.tech || [repo.lang]).map(t => `<span class="chip">${t}</span>`).join('');
     const repoLink = $('#modal-repo');
     if (repoLink) repoLink.href = repo.url;
+    const demoLink = $('#modal-demo');
+    if (demoLink) {
+      if (repo.demoUrl) {
+        demoLink.href = repo.demoUrl;
+        demoLink.textContent = repo.demoLabel || 'Rilis / Demo ↗';
+        demoLink.hidden = false;
+      } else {
+        demoLink.hidden = true;
+      }
+    }
     modal.dataset.currentUrl = repo.url;
     modal.showModal();
     setTimeout(() => jelly(modal, 0.032, 0.42), 120);
@@ -958,33 +1048,95 @@
   function renderGitHubRepos() {
     const grid = $('#repo-grid');
     if (!grid) return;
-    grid.innerHTML = GITHUB_REPOS.map((repo, idx) => `
-      <button type="button" class="repo-card" data-repo-idx="${idx}" aria-label="Buka deskripsi proyek ${repo.name}">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">${repo.name}</span>
-            <span class="repo-arrow" aria-hidden="true">&nearr;</span>
-          </div>
-          <p class="repo-desc" style="margin-top:8px;">${repo.desc}</p>
-        </div>
-        <div class="repo-meta">
-          <span class="repo-lang"><i style="background:${repo.color};"></i>${repo.lang}</span>
-          <div style="display:inline-flex;align-items:center;gap:8px;">
-            ${repo.stars > 0 ? `<span class="repo-star">★ ${repo.stars}</span>` : ''}
-            <span>${repo.updated}</span>
-          </div>
-        </div>
-      </button>
-    `).join('');
 
-    $$('.repo-card[data-repo-idx]', grid).forEach(card => {
-      card.addEventListener('click', () => {
-        const repo = GITHUB_REPOS[Number(card.dataset.repoIdx)];
-        jelly(card, 0.04, 0.45);
-        playSynthTone(620, 'sine', 0.14, 820);
-        openRepoModal(repo);
+    const filterBtns = $$('.repo-fbtn[data-cat]');
+    const searchInput = $('#repo-search');
+    const countEl = $('#repo-count');
+    let activeCat = 'all';
+    let query = '';
+
+    const draw = () => {
+      const q = query.trim().toLowerCase();
+      const filtered = GITHUB_REPOS.map((repo, idx) => ({ repo, idx })).filter(({ repo }) => {
+        if (activeCat !== 'all' && repo.cat !== activeCat) return false;
+        if (!q) return true;
+        const hay = `${repo.name} ${repo.title} ${repo.desc} ${repo.lang} ${(repo.tech || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length}/${GITHUB_REPOS.length}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="repo-empty">
+            <strong>Tidak ada proyek yang cocok</strong>
+            <span>Coba ubah kata kunci atau pilih kategori lain.</span>
+            <button type="button" class="btn tonal sm" id="repo-reset-filter">Tampilkan Semua Proyek</button>
+          </div>
+        `;
+        $('#repo-reset-filter', grid)?.addEventListener('click', () => {
+          activeCat = 'all';
+          query = '';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => {
+            const on = b.dataset.cat === 'all';
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          draw();
+        });
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ repo, idx }) => `
+        <button type="button" class="repo-card" data-repo-idx="${idx}" aria-label="Buka deskripsi proyek ${repo.name}">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">${repo.name}</span>
+              <span class="repo-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <p class="repo-desc" style="margin-top:8px;">${repo.desc}</p>
+          </div>
+          <div class="repo-meta">
+            <span class="repo-lang"><i style="background:${repo.color};"></i>${repo.lang}</span>
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              ${repo.stars > 0 ? `<span class="repo-star">★ ${repo.stars}</span>` : ''}
+              <span>${repo.updated}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      $$('.repo-card[data-repo-idx]', grid).forEach(card => {
+        card.addEventListener('click', () => {
+          const repo = GITHUB_REPOS[Number(card.dataset.repoIdx)];
+          jelly(card, 0.04, 0.45);
+          playSynthTone(620, 'sine', 0.14, 820);
+          openRepoModal(repo);
+        });
+      });
+    };
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filterBtns.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        jelly(btn, 0.05, 0.45);
+        playSynthTone(620, 'sine', 0.1);
+        draw();
       });
     });
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value;
+      draw();
+    });
+
+    draw();
 
     // Auto-open project detail modal when navigated from the top-right 12 Proyek dropdown
     let pendingRepo = null;
@@ -1412,18 +1564,35 @@
     const panelName = $('#panel-active-name');
     const segDark = $('#seg-dark');
     const segLight = $('#seg-light');
+    const pageDark = $('#pal-page-dark');
+    const pageLight = $('#pal-page-light');
+    const pageStatus = $('#pal-page-status');
+    const copyCssBtn = $('#pal-copy-css');
     const themeToggle = $('#theme-toggle');
     const palToggle = $('#palette-toggle');
     const palPanel = $('#palette-panel');
+
+    const PAL_WALL_NAMES = {
+      lucid: 'Waves',
+      catppuccin: 'Sakura',
+      gruvbox: 'Canyon',
+      nightfox: 'Pines',
+      nord: 'Alpine',
+      tokyonight: 'Shibuya'
+    };
 
     function syncUI() {
       const theme = document.documentElement.getAttribute('data-theme') || 'dark';
       const pal = document.documentElement.getAttribute('data-palette') || 'lucid';
       const palObj = PALETTES.find(p => p.id === pal) || PALETTES[0];
+      const statusStr = `${palObj.name} · ${theme === 'dark' ? 'Gelap' : 'Terang'}`;
 
       segDark?.classList.toggle('active', theme === 'dark');
       segLight?.classList.toggle('active', theme === 'light');
-      if (panelName) panelName.textContent = `${palObj.name} · ${theme === 'dark' ? 'Gelap' : 'Terang'}`;
+      pageDark?.classList.toggle('active', theme === 'dark');
+      pageLight?.classList.toggle('active', theme === 'light');
+      if (panelName) panelName.textContent = statusStr;
+      if (pageStatus) pageStatus.textContent = `${statusStr} · Wall ${PAL_WALL_NAMES[pal] || 'Sync'}`;
 
       $$('.pal-tile').forEach(t => t.classList.toggle('active', t.dataset.pal === pal));
       $$('.mini-pal').forEach(t => t.classList.toggle('active', t.dataset.pal === pal));
@@ -1494,7 +1663,10 @@
             </div>
           </div>
           <div class="pal-meta">
-            <strong>${p.name}</strong>
+            <div>
+              <strong>${p.name}</strong>
+              <span class="pal-wall-tag">Wall · ${PAL_WALL_NAMES[p.id] || 'Sync'}</span>
+            </div>
             <span class="pal-check" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
@@ -1531,6 +1703,21 @@
 
     segDark?.addEventListener('click', e => setTheme('dark', e));
     segLight?.addEventListener('click', e => setTheme('light', e));
+    pageDark?.addEventListener('click', e => setTheme('dark', e));
+    pageLight?.addEventListener('click', e => setTheme('light', e));
+
+    copyCssBtn?.addEventListener('click', () => {
+      const cs = getComputedStyle(document.documentElement);
+      const pal = document.documentElement.getAttribute('data-palette') || 'lucid';
+      const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const lines = COLOR_ROLES.map(r => `  ${r.token}: ${rgbToHex(cs.getPropertyValue(r.token))};`);
+      const cssBlock = `/* ${pal} (${theme}) — ZxiruL Portfolio */\n:root {\n${lines.join('\n')}\n}`;
+      navigator.clipboard?.writeText(cssBlock).catch(() => {});
+      jelly(copyCssBtn, 0.06, 0.45);
+      playSynthTone(780, 'sine', 0.12);
+      showToast(`CSS :root (${pal} · ${theme}) disalin!`);
+    });
+
     themeToggle?.addEventListener('click', e => {
       const cur = document.documentElement.getAttribute('data-theme') || 'dark';
       setTheme(cur === 'dark' ? 'light' : 'dark', e);
@@ -1576,28 +1763,56 @@
       });
     });
 
-    $('#copy-email-btn')?.addEventListener('click', e => {
-      navigator.clipboard?.writeText('https://github.com/Zi-exa').catch(() => {});
-      jelly(e.currentTarget, 0.06, 0.5);
-      playSynthTone(780, 'sine', 0.12);
-      showToast('URL github.com/Zi-exa disalin!');
-    });
+    const buildDraft = () => {
+      const name = ($('#c-name')?.value || '').trim();
+      const msg = ($('#c-msg')?.value || '').trim();
+      return {
+        name,
+        msg,
+        title: `[${activeTopic}] dari ${name || 'Pengunjung Portofolio'}`,
+        body: `Halo ZxiruL (@Zi-exa),\n\n**Topik:** ${activeTopic}\n**Pengirim:** ${name || '-'}\n\n${msg}\n\n---\nDikirim dari https://zi-exa.github.io/kontak.html`
+      };
+    };
 
     $('#contact-form')?.addEventListener('submit', e => {
       e.preventDefault();
-      const name = $('#c-name').value.trim();
-      const msg = $('#c-msg').value.trim();
-      const summary = `[${activeTopic}] dari ${name}\n\n${msg}\n\nUntuk ZxiruL (@Zi-exa) · https://github.com/Zi-exa`;
-      navigator.clipboard?.writeText(summary).catch(() => {});
+      const draft = buildDraft();
+      navigator.clipboard?.writeText(`${draft.title}\n\n${draft.body}`).catch(() => {});
+      const issueUrl = `https://github.com/Zi-exa/Zi-exa.github.io/issues/new?title=${encodeURIComponent(draft.title)}&body=${encodeURIComponent(draft.body)}`;
+      window.open(issueUrl, '_blank', 'noopener,noreferrer');
       jelly($('#submit-contact'), 0.07, 0.55);
       playSynthTone(660, 'sine', 0.18, 990);
-      showToast('Draft pesan disalin ke clipboard — siap dikirim!');
+      showToast('Membuka GitHub untuk mengirim pesan + draft disalin!');
       e.target.reset();
+    });
+
+    $('#copy-draft-btn')?.addEventListener('click', e => {
+      const form = $('#contact-form');
+      if (form && !form.reportValidity()) return;
+      const draft = buildDraft();
+      navigator.clipboard?.writeText(`${draft.title}\n\n${draft.body}`).catch(() => {});
+      jelly(e.currentTarget, 0.06, 0.5);
+      playSynthTone(760, 'sine', 0.12);
+      showToast('Draft pesan disalin ke clipboard!');
+    });
+
+    $('#copy-handle-btn')?.addEventListener('click', e => {
+      navigator.clipboard?.writeText('https://zi-exa.github.io/').catch(() => {});
+      jelly(e.currentTarget, 0.06, 0.5);
+      playSynthTone(780, 'sine', 0.12);
+      showToast('Link https://zi-exa.github.io/ disalin!');
     });
 
     const out = $('#term-output');
     const initialHTML = out?.innerHTML || '';
     const CMD_RESPONSES = {
+      channels: {
+        cmd: 'contact --channels',
+        res: `GitHub   : https://github.com/Zi-exa
+Pesan    : https://github.com/Zi-exa/Zi-exa.github.io/issues/new
+Live Web : https://zi-exa.github.io/
+Zona     : Indonesia (WIB · UTC+7)`
+      },
       stack: {
         cmd: 'cat stack.json',
         res: `{
@@ -1608,20 +1823,11 @@
       },
       exp: {
         cmd: 'git log --repos --oneline',
-        res: `Des 2026  wa-muse-bridge (Lekto WhatsApp Bot) & track-resi (Laravel 13)
+        res: `Des 2026  Zi-exa.github.io, wa-muse-bridge (Lekto Bot) & track-resi (Laravel 13)
 Okt 2026  sunan-notifier-workspace + mobile + releases (Expo + Supabase ★2)
 Sep 2026  LabelPrinter420B (Kotlin thermal label printer)
 Mei 2026  perumahan-karya-barokah-sejahtera & shopeehunter-docs
 Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
-      },
-      awards: {
-        cmd: 'ls -la all-12/',
-        res: `01 wa-muse-bridge        07 perumahan-karya-barokah-sejahtera
-02 track-resi            08 shopeehunter-docs
-03 sunan-notifier-ws ★2  09 dotfiles
-04 sunan-notifier-mobile 10 kompres-file
-05 sunan-notifier-rel    11 vscode-island-catputtcin-mocca
-06 LabelPrinter420B      12 zen-browser`
       }
     };
 
@@ -1640,7 +1846,7 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
         const block = document.createElement('div');
         block.innerHTML = `
           <div class="cmd-line" style="margin-top:6px;">
-            <span class="prompt-path">~/zi-exa</span>
+            <span class="prompt-path">~/kontak</span>
             <span class="prompt-sym">❯</span>
             <span class="cmd-text">${entry.cmd}</span>
           </div>
@@ -3075,6 +3281,34 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
         playSynthTone(620, 'sine', 0.11);
       });
     });
+
+    $('#pf-copy-summary', term)?.addEventListener('click', e => {
+      const text = [
+        'ZxiruL (@Zi-exa) — Software Engineer',
+        'Fokus: Expo React Native & Supabase, Laravel 13, Bot WhatsApp (Baileys), Python & Kotlin Tools',
+        'Portfolio: https://zi-exa.github.io/',
+        'GitHub: https://github.com/Zi-exa'
+      ].join('\n');
+      navigator.clipboard?.writeText(text).catch(() => {});
+      jelly(e.currentTarget, 0.06, 0.5);
+      playSynthTone(760, 'sine', 0.12);
+      showToast('Ringkasan profil ZxiruL disalin!');
+    });
+
+    const statsEl = $('#pf-repo-stats', term);
+    if (statsEl) {
+      fetch('./activity.json', { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data) return;
+          const repos = Number(data.reposCount) || 13;
+          const total = Array.isArray(data.contribs) ? data.contribs.reduce((s, c) => s + (Number(c.count) || 0), 0) : 0;
+          statsEl.textContent = total > 0
+            ? `${repos} Public Repos · ${total.toLocaleString('id-ID')} Kontribusi/Thn`
+            : `${repos} Public Repos · 4 ★ Stars`;
+        })
+        .catch(() => {});
+    }
   }
 
   function initGitHubActivity() {
