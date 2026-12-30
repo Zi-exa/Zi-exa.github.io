@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2026-12-30T08:29:17.220Z",
+  "generatedAt": "2026-12-30T18:05:55.239Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1840,11 +1840,29 @@
     },
     {
       "date": "2026-12-30",
-      "count": 0,
-      "level": 0
+      "count": 2,
+      "level": 1
     }
   ],
   "events": [
+    {
+      "kind": "push",
+      "repo": "LabelPrinter420B",
+      "branch": "master",
+      "count": 1,
+      "msg": "docs: catat ukuran 78x100 dan kalibrasi",
+      "iso": "2026-12-30T11:49:55Z",
+      "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/5bce95c944b2b713dc6f68fba4d1fa763e70d374"
+    },
+    {
+      "kind": "push",
+      "repo": "LabelPrinter420B",
+      "branch": "master",
+      "count": 1,
+      "msg": "feat: ukuran label 78x100 dan kalibrasi posisi skala v1.2.0",
+      "iso": "2026-12-30T11:36:09Z",
+      "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/124815204b8dbbfcfaa6ce6a0c06c2bc7c954181"
+    },
     {
       "kind": "push",
       "repo": "Zi-exa.github.io",
@@ -1901,30 +1919,12 @@
     },
     {
       "kind": "push",
-      "repo": "sunan-notifier-mobile",
+      "repo": "LabelPrinter420B",
       "branch": "master",
       "count": 1,
-      "msg": "fix(mobile): animasi angka putar tiap buka dashboard",
-      "iso": "2026-10-14T16:56:53Z",
-      "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/64945ea52dd7e4d41d95225d529109374c457e3a"
-    },
-    {
-      "kind": "push",
-      "repo": "sunan-notifier-mobile",
-      "branch": "master",
-      "count": 1,
-      "msg": "feat(mobile): progress penuhi baris berkas",
-      "iso": "2026-10-14T16:48:25Z",
-      "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/524502cdbd52f2a013360eca7e8cfae38dba46ba"
-    },
-    {
-      "kind": "push",
-      "repo": "sunan-notifier-mobile",
-      "branch": "master",
-      "count": 1,
-      "msg": "feat(mobile): animasi progress unduhan",
-      "iso": "2026-10-14T16:42:45Z",
-      "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/ec2db49f06ae86ed2549fadc17f6819fb173c348"
+      "msg": "feat: in-app auto-update (cek update.json + dialog) v1.1.0",
+      "iso": "2026-09-24T21:15:51Z",
+      "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/112bf84bc7db5f440292da9a7efd34715959789a"
     }
   ]
 }
