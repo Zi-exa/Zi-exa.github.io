@@ -1175,90 +1175,58 @@
       statusPill?.classList.toggle('is-live', Boolean(live));
       if (statusText) statusText.textContent = source || 'Snapshot';
 
-      const TOTAL_SLOTS = 4;
-      const timeline = Array.isArray(commits) && commits.length
-        ? commits.slice(0, TOTAL_SLOTS).reverse()
-        : [];
+      const steps = Array.isArray(commits) && commits.length ? commits.slice(0, 3) : [];
+      if (stepEl) stepEl.textContent = steps.length ? `${steps.length} commit` : '0 commit';
 
-      if (!timeline.length) {
-        if (stepEl) stepEl.textContent = '0/4';
+      const CHECK_ICO = '<polyline points="20 6 9 17 4 12"/>';
+
+      if (!steps.length) {
         const fallbackUrl = repo.url || `https://github.com/${GH_OWNER}/${encodeURIComponent(repoName)}`;
         listEl.innerHTML = `
-          <div class="act-prog" aria-hidden="true">
-            <div class="act-prog-track"><div class="act-prog-fill" style="width:0%;"></div></div>
-            <div class="act-prog-dots">${Array.from({ length: TOTAL_SLOTS }, () => '<button type="button" class="act-dot" disabled><span class="act-dot-core"></span></button>').join('')}</div>
-          </div>
-          <a class="modal-act-item" href="${escModalHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer">
-            <span class="modal-act-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${REPO_ICONS.commit}</svg></span>
-            <span class="modal-act-msg">Lihat riwayat commit ${escModalHtml(repoName)}</span>
-            <span class="modal-act-time">${escModalHtml(repo.updated || 'Terbaru')}</span>
-            <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
-          </a>`;
+          <div class="act-stepper" role="list" aria-label="Riwayat aktivitas proyek">
+            <a class="act-step is-latest" role="listitem" href="${escModalHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer">
+              <div class="act-step-rail" aria-hidden="true">
+                <span class="act-step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${REPO_ICONS.commit}</svg></span>
+                <span class="act-step-line"></span>
+              </div>
+              <div class="act-step-card">
+                <div class="act-step-body">
+                  <p class="modal-act-msg">Lihat riwayat commit ${escModalHtml(repoName)}</p>
+                  <div class="act-step-meta">
+                    <span class="modal-act-time">${escModalHtml(repo.updated || 'Terbaru')}</span>
+                  </div>
+                </div>
+                <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+          </div>`;
         return;
       }
 
-      const defaultIdx = timeline.length - 1;
-      const dotsHtml = Array.from({ length: TOTAL_SLOTS }, (_, i) => {
-        const cm = timeline[i];
-        if (!cm) {
-          return '<button type="button" class="act-dot" disabled aria-hidden="true"><span class="act-dot-core"></span></button>';
-        }
-        const label = `${cm.sha ? cm.sha + ' · ' : ''}${cm.msg}`;
-        return `<button type="button" class="act-dot" data-act-dot="${i}" title="${escModalHtml(label)}" aria-label="Commit ${i + 1}: ${escModalHtml(cm.msg)}"><span class="act-dot-core"></span></button>`;
-      }).join('');
-
       listEl.innerHTML = `
-        <div class="act-prog" role="group" aria-label="Bar dot progres aktivitas commit">
-          <div class="act-prog-track"><div class="act-prog-fill" id="modal-act-fill"></div></div>
-          <div class="act-prog-dots">${dotsHtml}</div>
-        </div>
-        <a class="modal-act-item" id="modal-act-readout" href="${escModalHtml(repo.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="modal-act-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${REPO_ICONS.commit}</svg></span>
-          <span class="modal-act-sha" id="modal-act-sha" hidden></span>
-          <span class="modal-act-msg" id="modal-act-msg"></span>
-          <span class="modal-act-time" id="modal-act-time"></span>
-          <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
-        </a>`;
-
-      const fillEl = $('#modal-act-fill', listEl);
-      const readoutEl = $('#modal-act-readout', listEl);
-      const shaEl = $('#modal-act-sha', listEl);
-      const msgEl = $('#modal-act-msg', listEl);
-      const timeEl = $('#modal-act-time', listEl);
-      const dotBtns = $$('.act-dot[data-act-dot]', listEl);
-
-      const selectStep = idx => {
-        const safeIdx = Math.max(0, Math.min(timeline.length - 1, idx));
-        const cm = timeline[safeIdx];
-        const pct = safeIdx === 0 ? (timeline.length === 1 ? 14 : 5) : Math.round((safeIdx / (TOTAL_SLOTS - 1)) * 100);
-        if (fillEl) fillEl.style.width = `${pct}%`;
-        if (stepEl) stepEl.textContent = `${safeIdx + 1}/${timeline.length}`;
-        dotBtns.forEach(b => {
-          const bi = Number(b.dataset.actDot);
-          b.classList.toggle('is-done', bi <= safeIdx);
-          b.classList.toggle('is-current', bi === safeIdx);
-          b.setAttribute('aria-pressed', String(bi === safeIdx));
-        });
-        if (readoutEl) readoutEl.href = cm.url || repo.url;
-        if (shaEl) {
-          if (cm.sha) { shaEl.textContent = cm.sha; shaEl.hidden = false; }
-          else shaEl.hidden = true;
-        }
-        if (msgEl) msgEl.textContent = cm.msg || `Commit pada ${repoName}`;
-        if (timeEl) timeEl.textContent = fmtModalRelTime(cm.iso);
-      };
-
-      dotBtns.forEach(b => {
-        const bi = Number(b.dataset.actDot);
-        b.addEventListener('click', () => {
-          selectStep(bi);
-          playSynthTone(540 + bi * 70, 'sine', 0.08);
-        });
-        b.addEventListener('mouseenter', () => selectStep(bi));
-        b.addEventListener('focus', () => selectStep(bi));
-      });
-
-      selectStep(defaultIdx);
+        <div class="act-stepper" role="list" aria-label="Vertical stepper aktivitas proyek">
+          ${steps.map((cm, idx) => {
+            const isLatest = idx === 0;
+            const nodeIcon = isLatest ? CHECK_ICO : REPO_ICONS.commit;
+            return `
+            <a class="act-step${isLatest ? ' is-latest' : ''}" role="listitem" href="${escModalHtml(cm.url || repo.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="act-step-rail" aria-hidden="true">
+                <span class="act-step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${isLatest ? '2.6' : '2.1'}" stroke-linecap="round" stroke-linejoin="round">${nodeIcon}</svg></span>
+                <span class="act-step-line"></span>
+              </div>
+              <div class="act-step-card">
+                <div class="act-step-body">
+                  <p class="modal-act-msg">${escModalHtml(cm.msg)}</p>
+                  <div class="act-step-meta">
+                    ${cm.sha ? `<span class="modal-act-sha">${escModalHtml(cm.sha)}</span>` : ''}
+                    <span class="modal-act-time">${escModalHtml(fmtModalRelTime(cm.iso))}</span>
+                  </div>
+                </div>
+                <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>`;
+          }).join('')}
+        </div>`;
     };
 
     const cached = repoCommitsCache.get(repoName.toLowerCase());
