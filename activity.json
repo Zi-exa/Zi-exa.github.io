@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2027-01-01T14:41:23.699Z",
+  "generatedAt": "2027-01-01T21:37:18.723Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1956,51 +1956,6 @@
     }
   ],
   "repoActivity": {
-    "Zi-exa.github.io": {
-      "branch": "main",
-      "pushedAt": "2027-01-01T05:52:00Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "3912591",
-          "msg": "feat: switch project detail activity to vertical stepper with large nodes",
-          "iso": "2027-01-01T04:25:07Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
-        },
-        {
-          "sha": "5688636",
-          "msg": "feat: turn project detail activity into interactive progress dot bar",
-          "iso": "2027-01-01T04:14:29Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/568863698287b1ade6f2c1bf0a853439a81aa57d"
-        }
-      ]
-    },
-    "perumahan-karya-barokah-sejahtera": {
-      "branch": "main",
-      "pushedAt": "2026-05-20T14:16:06Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "c0b3f63",
-          "msg": "Initial project publish",
-          "iso": "2026-05-20T14:15:24Z",
-          "url": "https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera/commit/c0b3f6373aa4868d144be727f6e9fc79d3946da3"
-        }
-      ]
-    },
-    "vscode-island-catputtcin-mocca": {
-      "branch": "master",
-      "pushedAt": "2026-03-03T19:32:10Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "fcfdb88",
-          "msg": "Initial commit: VS Code settings and preview image",
-          "iso": "2026-03-03T19:32:08Z",
-          "url": "https://github.com/Zi-exa/vscode-island-catputtcin-mocca/commit/fcfdb885cf7bab8ae0da7e0133ddee0364483e1c"
-        }
-      ]
-    },
     "LabelPrinter420B": {
       "branch": "master",
       "pushedAt": "2026-12-30T11:49:56Z",
@@ -2032,6 +1987,19 @@
         }
       ]
     },
+    "vscode-island-catputtcin-mocca": {
+      "branch": "master",
+      "pushedAt": "2026-03-03T19:32:10Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "fcfdb88",
+          "msg": "Initial commit: VS Code settings and preview image",
+          "iso": "2026-03-03T19:32:08Z",
+          "url": "https://github.com/Zi-exa/vscode-island-catputtcin-mocca/commit/fcfdb885cf7bab8ae0da7e0133ddee0364483e1c"
+        }
+      ]
+    },
     "shopeehunter-docs": {
       "branch": "main",
       "pushedAt": "2026-05-18T19:01:30Z",
@@ -2042,25 +2010,6 @@
           "msg": "Initial public release",
           "iso": "2026-05-18T19:01:17Z",
           "url": "https://github.com/Zi-exa/shopeehunter-docs/commit/320a08bf95f1de40dfc9ca71aed9e3ea0f62628e"
-        }
-      ]
-    },
-    "zen-browser": {
-      "branch": "master",
-      "pushedAt": "2026-03-03T19:32:08Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "c161d3a",
-          "msg": "Add nighttab config, screenshot, and README",
-          "iso": "2026-03-03T19:32:01Z",
-          "url": "https://github.com/Zi-exa/zen-browser/commit/c161d3a033a8c21d523740d3c449b0195123ee6d"
-        },
-        {
-          "sha": "ff1eea5",
-          "msg": "Initial commit: Zen Browser chrome customization",
-          "iso": "2026-03-03T18:10:52Z",
-          "url": "https://github.com/Zi-exa/zen-browser/commit/ff1eea5f55dce4cd6470589493a71f890bc092fa"
         }
       ]
     },
@@ -2092,6 +2041,100 @@
           "msg": "chore: add initial update manifest",
           "iso": "2026-04-26T19:15:34Z",
           "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/a37e8ec407ce58e00b8b94d326bb82aaf88eb332"
+        }
+      ]
+    },
+    "Zi-exa.github.io": {
+      "branch": "main",
+      "pushedAt": "2027-01-01T14:41:24Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "3912591",
+          "msg": "feat: switch project detail activity to vertical stepper with large nodes",
+          "iso": "2027-01-01T04:25:07Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
+        },
+        {
+          "sha": "5688636",
+          "msg": "feat: turn project detail activity into interactive progress dot bar",
+          "iso": "2027-01-01T04:14:29Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/568863698287b1ade6f2c1bf0a853439a81aa57d"
+        }
+      ]
+    },
+    "dotfiles": {
+      "branch": "master",
+      "pushedAt": "2026-03-17T23:18:01Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "07eff4b",
+          "msg": "Update styles.css and config.yaml",
+          "iso": "2026-03-17T23:17:49Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
+        },
+        {
+          "sha": "e3e3409",
+          "msg": "Add PowerShell to What's Included section",
+          "iso": "2026-03-03T20:02:22Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
+        },
+        {
+          "sha": "e8ea659",
+          "msg": "Add Flowlauncher to What's Included section",
+          "iso": "2026-03-03T20:00:59Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
+        },
+        {
+          "sha": "d0f2d1a",
+          "msg": "Remove all yasb logs",
+          "iso": "2026-03-03T19:39:28Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
+        }
+      ]
+    },
+    "perumahan-karya-barokah-sejahtera": {
+      "branch": "main",
+      "pushedAt": "2026-05-20T14:16:06Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "c0b3f63",
+          "msg": "Initial project publish",
+          "iso": "2026-05-20T14:15:24Z",
+          "url": "https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera/commit/c0b3f6373aa4868d144be727f6e9fc79d3946da3"
+        }
+      ]
+    },
+    "wa-muse-bridge": {
+      "branch": "main",
+      "pushedAt": "2026-12-27T15:55:25Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "4249774",
+          "msg": "Catat hasil dua grup Blood, isolasi lampiran dan RAM selama tiga tugas Muse",
+          "iso": "2026-12-27T15:41:49Z",
+          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/4249774c04943faf919b30befd39cc706c690f94"
+        },
+        {
+          "sha": "44f1c81",
+          "msg": "Uji dua grup dengan data baru dan ukur aktivasi tab selama pembacaan Blood",
+          "iso": "2026-12-27T15:39:23Z",
+          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/44f1c813889d27d50134337cc13af87f0d54a627"
+        },
+        {
+          "sha": "460d4a2",
+          "msg": "Catat pengaruh aktivasi tab dan hasil pengamatan Blood delapan menit",
+          "iso": "2026-12-27T15:35:38Z",
+          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/460d4a29a025e191042aaf33c2117752dca289a9"
+        },
+        {
+          "sha": "73e87c2",
+          "msg": "Baca balasan Blood lewat sesi CDP tanpa mengaktifkan tab berulang kali",
+          "iso": "2026-12-27T15:26:10Z",
+          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/73e87c2ba6dd9872baba2617ee0fdd8318cc3ec3"
         }
       ]
     },
@@ -2157,65 +2200,22 @@
         }
       ]
     },
-    "wa-muse-bridge": {
-      "branch": "main",
-      "pushedAt": "2026-12-27T15:55:25Z",
+    "zen-browser": {
+      "branch": "master",
+      "pushedAt": "2026-03-03T19:32:08Z",
       "stars": 0,
       "commits": [
         {
-          "sha": "4249774",
-          "msg": "Catat hasil dua grup Blood, isolasi lampiran dan RAM selama tiga tugas Muse",
-          "iso": "2026-12-27T15:41:49Z",
-          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/4249774c04943faf919b30befd39cc706c690f94"
+          "sha": "c161d3a",
+          "msg": "Add nighttab config, screenshot, and README",
+          "iso": "2026-03-03T19:32:01Z",
+          "url": "https://github.com/Zi-exa/zen-browser/commit/c161d3a033a8c21d523740d3c449b0195123ee6d"
         },
         {
-          "sha": "44f1c81",
-          "msg": "Uji dua grup dengan data baru dan ukur aktivasi tab selama pembacaan Blood",
-          "iso": "2026-12-27T15:39:23Z",
-          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/44f1c813889d27d50134337cc13af87f0d54a627"
-        },
-        {
-          "sha": "460d4a2",
-          "msg": "Catat pengaruh aktivasi tab dan hasil pengamatan Blood delapan menit",
-          "iso": "2026-12-27T15:35:38Z",
-          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/460d4a29a025e191042aaf33c2117752dca289a9"
-        },
-        {
-          "sha": "73e87c2",
-          "msg": "Baca balasan Blood lewat sesi CDP tanpa mengaktifkan tab berulang kali",
-          "iso": "2026-12-27T15:26:10Z",
-          "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/73e87c2ba6dd9872baba2617ee0fdd8318cc3ec3"
-        }
-      ]
-    },
-    "track-resi": {
-      "branch": "main",
-      "pushedAt": "2026-12-02T00:38:53Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "9d6f202",
-          "msg": "Kartu Import Data disamakan penuh: lebar dan tinggi identik, checklist mengisi tinggi kartu",
-          "iso": "2026-12-02T00:38:52Z",
-          "url": "https://github.com/Zi-exa/track-resi/commit/9d6f20202a3e7d2484f365cbe696b316adb044c6"
-        },
-        {
-          "sha": "116e169",
-          "msg": "Import Data kembali dua kolom sama lebar (50:50); checklist kembali daftar menurun",
-          "iso": "2026-12-01T23:40:19Z",
-          "url": "https://github.com/Zi-exa/track-resi/commit/116e169dc966e7f9acd79db4cda6882ac74a4194"
-        },
-        {
-          "sha": "9f09c8a",
-          "msg": "Import Data jadi satu kolom: unggah dan 'Sebelum import' ditumpuk selebar sama, langkah checklist berjajar tiga",
-          "iso": "2026-12-01T23:29:23Z",
-          "url": "https://github.com/Zi-exa/track-resi/commit/9f09c8a2ad4f7f8ceb8b60490b998e3c8bb17c8a"
-        },
-        {
-          "sha": "d2ae98f",
-          "msg": "Rapikan Import Data: area unggah jadi satu kartu utuh; kartu checklist tidak lagi meregang",
-          "iso": "2026-12-01T23:25:40Z",
-          "url": "https://github.com/Zi-exa/track-resi/commit/d2ae98f5a626cb69c58ec3949bb640e8a48d8f9a"
+          "sha": "ff1eea5",
+          "msg": "Initial commit: Zen Browser chrome customization",
+          "iso": "2026-03-03T18:10:52Z",
+          "url": "https://github.com/Zi-exa/zen-browser/commit/ff1eea5f55dce4cd6470589493a71f890bc092fa"
         }
       ]
     },
@@ -2250,34 +2250,34 @@
         }
       ]
     },
-    "dotfiles": {
-      "branch": "master",
-      "pushedAt": "2026-03-17T23:18:01Z",
+    "track-resi": {
+      "branch": "main",
+      "pushedAt": "2026-12-02T00:38:53Z",
       "stars": 0,
       "commits": [
         {
-          "sha": "07eff4b",
-          "msg": "Update styles.css and config.yaml",
-          "iso": "2026-03-17T23:17:49Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
+          "sha": "9d6f202",
+          "msg": "Kartu Import Data disamakan penuh: lebar dan tinggi identik, checklist mengisi tinggi kartu",
+          "iso": "2026-12-02T00:38:52Z",
+          "url": "https://github.com/Zi-exa/track-resi/commit/9d6f20202a3e7d2484f365cbe696b316adb044c6"
         },
         {
-          "sha": "e3e3409",
-          "msg": "Add PowerShell to What's Included section",
-          "iso": "2026-03-03T20:02:22Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
+          "sha": "116e169",
+          "msg": "Import Data kembali dua kolom sama lebar (50:50); checklist kembali daftar menurun",
+          "iso": "2026-12-01T23:40:19Z",
+          "url": "https://github.com/Zi-exa/track-resi/commit/116e169dc966e7f9acd79db4cda6882ac74a4194"
         },
         {
-          "sha": "e8ea659",
-          "msg": "Add Flowlauncher to What's Included section",
-          "iso": "2026-03-03T20:00:59Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
+          "sha": "9f09c8a",
+          "msg": "Import Data jadi satu kolom: unggah dan 'Sebelum import' ditumpuk selebar sama, langkah checklist berjajar tiga",
+          "iso": "2026-12-01T23:29:23Z",
+          "url": "https://github.com/Zi-exa/track-resi/commit/9f09c8a2ad4f7f8ceb8b60490b998e3c8bb17c8a"
         },
         {
-          "sha": "d0f2d1a",
-          "msg": "Remove all yasb logs",
-          "iso": "2026-03-03T19:39:28Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
+          "sha": "d2ae98f",
+          "msg": "Rapikan Import Data: area unggah jadi satu kartu utuh; kartu checklist tidak lagi meregang",
+          "iso": "2026-12-01T23:25:40Z",
+          "url": "https://github.com/Zi-exa/track-resi/commit/d2ae98f5a626cb69c58ec3949bb640e8a48d8f9a"
         }
       ]
     }
