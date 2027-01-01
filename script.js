@@ -1004,6 +1004,64 @@
   const repoCommitsCache = new Map();
   let modalActivitySeq = 0;
 
+  const REPO_ICONS = {
+    bot:      '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/>',
+    package:  '<path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+    bell:     '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    phone:    '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    printer:  '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    home:     '<path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9 21.5V13h6v8.5"/>',
+    radar:    '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/>',
+    layout:   '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',
+    compress: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>',
+    palette:  '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="15.5" cy="13.5" r="1.2" fill="currentColor"/>',
+    browser:  '<circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>',
+    star:     '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    zap:      '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    code:     '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    clock:    '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+    layers:   '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    commit:   '<circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/>'
+  };
+
+  const REPO_VISUALS = {
+    'wa-muse-bridge':                   { icon: 'bot',      shape: 'clover',   mIcons: ['bot', 'zap', 'clock'] },
+    'track-resi':                       { icon: 'package',  shape: 'squircle', mIcons: ['layers', 'package', 'zap'] },
+    'sunan-notifier-workspace':         { icon: 'bell',     shape: 'flower',   mIcons: ['star', 'layers', 'bell'] },
+    'sunan-notifier-mobile':            { icon: 'phone',    shape: 'arch',     mIcons: ['phone', 'clock', 'zap'] },
+    'sunan-notifier-releases':          { icon: 'download', shape: 'scallop',  mIcons: ['download', 'code', 'layers'] },
+    'LabelPrinter420B':                 { icon: 'printer',  shape: 'gem',      mIcons: ['code', 'printer', 'package'] },
+    'perumahan-karya-barokah-sejahtera':{ icon: 'home',     shape: 'cookie',   mIcons: ['browser', 'home', 'phone'] },
+    'shopeehunter-docs':                { icon: 'radar',    shape: 'burst',    mIcons: ['code', 'radar', 'clock'] },
+    'dotfiles':                         { icon: 'layout',   shape: 'cloud',    mIcons: ['layout', 'palette', 'layers'] },
+    'kompres-file':                     { icon: 'compress', shape: 'pill',     mIcons: ['zap', 'code', 'compress'] },
+    'vscode-island-catputtcin-mocca':   { icon: 'palette',  shape: 'star',     mIcons: ['code', 'palette', 'layout'] },
+    'zen-browser':                      { icon: 'browser',  shape: 'shield',   mIcons: ['browser', 'palette', 'layers'] }
+  };
+
+  const CAT_LABELS = { mobile: 'Mobile', web: 'Web', bot: 'Bot & AI', desktop: 'Desktop' };
+
+  function getRepoVisual(repo) {
+    if (repo?.name && REPO_VISUALS[repo.name]) return REPO_VISUALS[repo.name];
+    const catMap = {
+      mobile:  { icon: 'phone',   shape: 'flower',   mIcons: ['phone', 'zap', 'clock'] },
+      web:     { icon: 'browser', shape: 'squircle', mIcons: ['layers', 'browser', 'zap'] },
+      bot:     { icon: 'bot',     shape: 'clover',   mIcons: ['bot', 'zap', 'clock'] },
+      desktop: { icon: 'layout',  shape: 'cloud',    mIcons: ['layout', 'code', 'layers'] }
+    };
+    return catMap[repo?.cat] || { icon: 'code', shape: 'squircle', mIcons: ['code', 'layers', 'clock'] };
+  }
+
+  function renderEmblemSvg(shapeName, iconKey) {
+    const radii = SHAPES[shapeName] || SHAPES.squircle;
+    const ico = REPO_ICONS[iconKey] || REPO_ICONS.code;
+    return `
+      <svg class="emblem-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="${shapePath(radii)}" fill="currentColor"/></svg>
+      <svg class="emblem-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>
+    `;
+  }
+
   function escModalHtml(str) {
     return String(str || '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1060,7 +1118,7 @@
         return {
           branch: entry.branch || 'main',
           commits: entry.commits,
-          source: 'Sync · Actions',
+          source: 'Sync',
           live: true
         };
       }
@@ -1071,17 +1129,27 @@
     if (matchedEvents.length) {
       return {
         branch: matchedEvents[0].branch || 'main',
-        commits: matchedEvents.slice(0, 4).map(ev => ({
+        commits: matchedEvents.slice(0, 3).map(ev => ({
           sha: '',
           msg: ev.msg,
           iso: ev.iso || ev.time || '',
           url: ev.url || `https://github.com/${GH_OWNER}/${encodeURIComponent(repoName)}`
         })),
-        source: 'Sync · Actions',
+        source: 'Sync',
         live: true
       };
     }
     return null;
+  }
+
+  function buildSparkBars(commits) {
+    const count = Array.isArray(commits) ? commits.length : 0;
+    const heights = count >= 4 ? [5, 8, 11, 9, 14]
+      : count === 3 ? [4, 7, 10, 8, 12]
+      : count === 2 ? [4, 6, 8, 11, 7]
+      : count === 1 ? [4, 5, 7, 10, 5]
+      : [4, 4, 5, 4, 4];
+    return heights.map((h, i) => `<i style="height:${h}px;" class="${i >= 3 && count > 0 ? 'hi' : ''}"></i>`).join('');
   }
 
   async function renderModalActivity(repo) {
@@ -1090,6 +1158,7 @@
     const statusPill = $('#modal-act-status');
     const statusText = $('#modal-act-status-text');
     const branchEl = $('#modal-act-branch');
+    const sparkEl = $('#modal-act-spark');
     if (!section || !listEl) return;
 
     const repoName = repo.repoName || (repo.url && repo.url.includes('github.com/')
@@ -1115,54 +1184,49 @@
       }
       statusPill?.classList.toggle('is-live', Boolean(live));
       if (statusText) statusText.textContent = source || 'Snapshot';
+      if (sparkEl) sparkEl.innerHTML = buildSparkBars(commits);
 
       if (!commits || !commits.length) {
         const fallbackUrl = repo.url || `https://github.com/${GH_OWNER}/${encodeURIComponent(repoName)}`;
         listEl.innerHTML = `
           <a class="modal-act-item" href="${escModalHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer">
-            <span class="modal-act-marker" aria-hidden="true"></span>
+            <span class="modal-act-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${REPO_ICONS.commit}</svg></span>
             <div class="modal-act-body">
-              <p class="modal-act-msg">Lihat riwayat commit terbaru repositori ${escModalHtml(repoName)} di GitHub</p>
+              <p class="modal-act-msg">Lihat riwayat commit ${escModalHtml(repoName)}</p>
               <div class="modal-act-meta">
-                <span class="modal-act-meta-left">
-                  <span class="modal-act-time">Pembaruan ${escModalHtml(repo.updated || 'terbaru')}</span>
-                </span>
-                <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+                <span class="modal-act-time">${escModalHtml(repo.updated || 'Terbaru')}</span>
               </div>
             </div>
+            <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
           </a>`;
         return;
       }
 
-      listEl.innerHTML = commits.slice(0, 4).map(cm => `
+      listEl.innerHTML = commits.slice(0, 3).map(cm => `
         <a class="modal-act-item" href="${escModalHtml(cm.url || repo.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="modal-act-marker" aria-hidden="true"></span>
+          <span class="modal-act-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${REPO_ICONS.commit}</svg></span>
           <div class="modal-act-body">
             <p class="modal-act-msg">${escModalHtml(cm.msg)}</p>
             <div class="modal-act-meta">
-              <span class="modal-act-meta-left">
-                ${cm.sha ? `<span class="modal-act-sha">${escModalHtml(cm.sha)}</span>` : ''}
-                <span class="modal-act-time">${escModalHtml(fmtModalRelTime(cm.iso))}</span>
-              </span>
-              <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+              ${cm.sha ? `<span class="modal-act-sha">${escModalHtml(cm.sha)}</span>` : ''}
+              <span class="modal-act-time">${escModalHtml(fmtModalRelTime(cm.iso))}</span>
             </div>
           </div>
+          <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
         </a>`).join('');
     };
 
-    // 1. Check fresh live per-repo cache first
     const cached = repoCommitsCache.get(repoName.toLowerCase());
     if (cached && Date.now() - cached.ts < 3 * 60 * 1000) {
       paint(cached.data);
       return;
     }
 
-    // 2. Render immediately from local activity.json store (or wait briefly if still loading)
     let stored = findStoredRepoActivity(repoName);
     if (!stored && !modalActivityStore.loaded) {
       if (statusText) statusText.textContent = 'Memuat...';
       statusPill?.classList.remove('is-live');
-      listEl.innerHTML = '<div class="modal-act-empty">Mengambil aktivitas terbaru repositori...</div>';
+      listEl.innerHTML = '<div class="modal-act-empty">Memuat aktivitas...</div>';
       await ensureModalActivityStore();
       if (seq !== modalActivitySeq) return;
       stored = findStoredRepoActivity(repoName);
@@ -1174,7 +1238,6 @@
       paint({ commits: [], branch: '', source: 'Snapshot', live: false });
     }
 
-    // 3. Background live check against GitHub API for freshest commits
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 4200);
@@ -1198,53 +1261,73 @@
       const liveData = {
         branch: stored?.branch || 'main',
         commits: liveCommits,
-        source: 'Live · GitHub',
+        source: 'Live',
         live: true
       };
       repoCommitsCache.set(repoName.toLowerCase(), { ts: Date.now(), data: liveData });
       paint(liveData);
-    } catch (_) {
-      // Keep Actions-synced or snapshot state silently when API is unreachable/rate-limited
-    }
+    } catch (_) {}
   }
 
   function openRepoModal(repo) {
     const modal = $('#project-modal');
     if (!modal || !repo) return;
+    const vis = getRepoVisual(repo);
     const starPart = repo.stars > 0 ? ` · ★ ${repo.stars}` : '';
-    $('#modal-tag').textContent = `${repo.updated} · ${repo.lang}${starPart}`;
+    $('#modal-tag').textContent = `${repo.lang} · ${repo.updated}${starPart}`;
     $('#modal-title').textContent = repo.title || repo.name;
+    const emblemEl = $('#modal-emblem');
+    if (emblemEl) emblemEl.innerHTML = renderEmblemSvg(vis.shape, vis.icon);
+    const coverWrap = $('#modal-cover-wrap');
+    const coverArt = $('#modal-cover-art');
     const imgEl = $('#modal-img');
+    const catPill = $('#modal-cat-pill');
+    if (catPill) catPill.textContent = CAT_LABELS[repo.cat] || repo.lang || 'Proyek';
+    if (coverArt) {
+      const artRadii = SHAPES[vis.shape] || SHAPES.squircle;
+      const artIco = REPO_ICONS[vis.icon] || REPO_ICONS.code;
+      coverArt.innerHTML = `<svg class="art-shape" viewBox="0 0 100 100" aria-hidden="true"><path d="${shapePath(artRadii)}" fill="currentColor"/></svg><svg class="art-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${artIco}</svg>`;
+    }
     if (imgEl) {
+      imgEl.onerror = () => { imgEl.hidden = true; };
       if (repo.img) {
+        imgEl.hidden = false;
         imgEl.src = repo.img;
         imgEl.alt = repo.title || repo.name;
-        imgEl.style.display = '';
+        if (coverWrap) coverWrap.hidden = false;
       } else {
+        imgEl.hidden = true;
         imgEl.removeAttribute('src');
-        imgEl.style.display = 'none';
+        if (coverWrap) coverWrap.hidden = false;
       }
     }
-    $('#modal-desc').textContent = repo.detail || repo.desc;
+    $('#modal-desc').textContent = repo.desc || repo.detail;
     const metricsEl = $('#modal-metrics');
     if (metricsEl) {
-      const list = repo.metrics || [];
+      const list = (repo.metrics || []).slice(0, 3);
       metricsEl.style.display = list.length ? '' : 'none';
-      metricsEl.innerHTML = list.map(m => `
+      metricsEl.innerHTML = list.map((m, i) => {
+        const ico = REPO_ICONS[vis.mIcons?.[i] || 'zap'] || REPO_ICONS.zap;
+        return `
         <div class="metric-box">
-          <strong>${m.val}</strong>
-          <span>${m.label}</span>
-        </div>
-      `).join('');
+          <span class="metric-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico}</svg></span>
+          <div class="metric-copy">
+            <strong>${escModalHtml(m.val)}</strong>
+            <span>${escModalHtml(m.label)}</span>
+          </div>
+        </div>`;
+      }).join('');
     }
-    $('#modal-tech').innerHTML = (repo.tech || [repo.lang]).map(t => `<span class="chip">${t}</span>`).join('');
+    $('#modal-tech').innerHTML = (repo.tech || [repo.lang]).slice(0, 4).map(t => `<span class="chip">${escModalHtml(t)}</span>`).join('');
     const repoLink = $('#modal-repo');
     if (repoLink) repoLink.href = repo.url;
     const demoLink = $('#modal-demo');
+    const demoLabel = $('#modal-demo-label');
     if (demoLink) {
       if (repo.demoUrl) {
         demoLink.href = repo.demoUrl;
-        demoLink.textContent = repo.demoLabel || 'Rilis / Demo ↗';
+        if (demoLabel) demoLabel.textContent = (repo.demoLabel || 'Rilis').replace(/\s*↗$/, '');
+        else demoLink.textContent = repo.demoLabel || 'Rilis ↗';
         demoLink.hidden = false;
       } else {
         demoLink.hidden = true;
@@ -1299,24 +1382,31 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(({ repo, idx }) => `
-        <button type="button" class="repo-card" data-repo-idx="${idx}" aria-label="Buka deskripsi proyek ${repo.name}">
-          <div>
+      grid.innerHTML = filtered.map(({ repo, idx }) => {
+        const vis = getRepoVisual(repo);
+        const decoRadii = SHAPES[vis.shape] || SHAPES.squircle;
+        return `
+        <button type="button" class="repo-card" data-repo-idx="${idx}" aria-label="Buka detail proyek ${escModalHtml(repo.title || repo.name)}">
+          <svg class="repo-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="${shapePath(decoRadii)}" fill="currentColor"/></svg>
+          <div class="repo-top">
             <div class="repo-head">
-              <span class="repo-name">${repo.name}</span>
+              <span class="repo-ico" aria-hidden="true">${renderEmblemSvg(vis.shape, vis.icon)}</span>
               <span class="repo-arrow" aria-hidden="true">&nearr;</span>
             </div>
-            <p class="repo-desc" style="margin-top:8px;">${repo.desc}</p>
-          </div>
-          <div class="repo-meta">
-            <span class="repo-lang"><i style="background:${repo.color};"></i>${repo.lang}</span>
-            <div style="display:inline-flex;align-items:center;gap:8px;">
-              ${repo.stars > 0 ? `<span class="repo-star">★ ${repo.stars}</span>` : ''}
-              <span>${repo.updated}</span>
+            <div>
+              <div class="repo-name">${escModalHtml(repo.title || repo.name)}</div>
+              <p class="repo-desc" style="margin-top:4px;">${escModalHtml(repo.desc)}</p>
             </div>
           </div>
-        </button>
-      `).join('');
+          <div class="repo-meta">
+            <span class="repo-lang"><i style="background:${repo.color};"></i>${escModalHtml(repo.lang)}</span>
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              ${repo.stars > 0 ? `<span class="repo-star">★ ${repo.stars}</span>` : ''}
+              <span>${escModalHtml(repo.updated)}</span>
+            </div>
+          </div>
+        </button>`;
+      }).join('');
 
       $$('.repo-card[data-repo-idx]', grid).forEach(card => {
         card.addEventListener('click', () => {
