@@ -110,7 +110,7 @@ async function main() {
     fetchGraphqlContribs(),
     fetchJson(`https://github-contributions-api.jogruber.de/v4/${GH_USER}?y=last`),
     fetchJson(`https://api.github.com/users/${GH_USER}/events/public?per_page=25`, { headers: ghHeaders }),
-    fetchJson(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=10&type=owner`, { headers: ghHeaders })
+    fetchJson(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=30&type=owner`, { headers: ghHeaders })
   ]);
 
   const contribs =
@@ -119,31 +119,49 @@ async function main() {
 
   let events = parseEvents(rawEvents);
 
-  // Pull real latest commits from the 3 most recently pushed public repos so fresh commits always appear with exact messages
+  // Pull real latest commits per public repo (for both global feed and per-project detail modal)
   const publicRepos = Array.isArray(rawRepos) ? rawRepos.filter(r => !r.private) : [];
-  const topRepos = publicRepos.slice(0, 3);
+  const repoActivity = {};
   const freshCommits = [];
-  for (const rp of topRepos) {
-    const commits = await fetchJson(
-      `https://api.github.com/repos/${GH_USER}/${encodeURIComponent(rp.name)}/commits?per_page=3`,
-      { headers: ghHeaders }
-    );
-    if (!Array.isArray(commits)) continue;
-    for (const cm of commits) {
-      const msg = (cm.commit?.message || '').split('\n')[0] || `Commit pada ${rp.name}`;
-      if (msg.includes('[skip ci]')) continue;
-      const iso = cm.commit?.author?.date || cm.commit?.committer?.date || rp.pushed_at;
-      freshCommits.push({
-        kind: 'push',
-        repo: rp.name,
-        branch: rp.default_branch || 'main',
-        count: 1,
-        msg,
-        iso,
-        url: cm.html_url || rp.html_url
-      });
-    }
-  }
+
+  await Promise.all(
+    publicRepos.map(async (rp, idx) => {
+      const commits = await fetchJson(
+        `https://api.github.com/repos/${GH_USER}/${encodeURIComponent(rp.name)}/commits?per_page=6`,
+        { headers: ghHeaders }
+      );
+      const branch = rp.default_branch || 'main';
+      const parsedCommits = [];
+      if (Array.isArray(commits)) {
+        for (const cm of commits) {
+          const msg = (cm.commit?.message || '').split('\n')[0] || `Commit pada ${rp.name}`;
+          if (msg.includes('[skip ci]')) continue;
+          const iso = cm.commit?.author?.date || cm.commit?.committer?.date || rp.pushed_at;
+          const sha = cm.sha ? String(cm.sha).slice(0, 7) : '';
+          const url = cm.html_url || rp.html_url;
+          parsedCommits.push({ sha, msg, iso, url });
+          if (idx < 3 && parsedCommits.length <= 3) {
+            freshCommits.push({
+              kind: 'push',
+              repo: rp.name,
+              branch,
+              count: 1,
+              msg,
+              iso,
+              url
+            });
+          }
+          if (parsedCommits.length >= 4) break;
+        }
+      }
+      repoActivity[rp.name] = {
+        branch,
+        pushedAt: rp.pushed_at || parsedCommits[0]?.iso || null,
+        stars: Number(rp.stargazers_count) || 0,
+        commits: parsedCommits
+      };
+    })
+  );
 
   // Merge fresh commits + public events, sorted newest first and deduplicated
   const realCommitTimes = freshCommits.map(c => ({ repo: c.repo, ts: Date.parse(c.iso) || 0 }));
@@ -174,18 +192,33 @@ async function main() {
     existing = JSON.parse(await fs.readFile(OUT_FILE, 'utf8'));
   } catch (_) {}
 
+  const mergedRepoActivity = Object.keys(repoActivity).length
+    ? repoActivity
+    : (existing?.repoActivity || {});
+
   const payload = {
     user: GH_USER,
     generatedAt: new Date().toISOString(),
     reposCount: gql?.reposCount || publicRepos.length || existing?.reposCount || 12,
     contribs: contribs || existing?.contribs || [],
-    events: deduped.length ? deduped : (existing?.events || [])
+    events: deduped.length ? deduped : (existing?.events || []),
+    repoActivity: mergedRepoActivity
   };
 
   // Preserve previous generatedAt if actual data did not change (avoids noisy git commits)
   if (existing) {
-    const prevCmp = JSON.stringify({ reposCount: existing.reposCount, contribs: existing.contribs, events: existing.events });
-    const nextCmp = JSON.stringify({ reposCount: payload.reposCount, contribs: payload.contribs, events: payload.events });
+    const prevCmp = JSON.stringify({
+      reposCount: existing.reposCount,
+      contribs: existing.contribs,
+      events: existing.events,
+      repoActivity: existing.repoActivity || {}
+    });
+    const nextCmp = JSON.stringify({
+      reposCount: payload.reposCount,
+      contribs: payload.contribs,
+      events: payload.events,
+      repoActivity: payload.repoActivity
+    });
     if (prevCmp === nextCmp) {
       console.log('No GitHub activity changes detected; keeping existing activity.json.');
       return;
@@ -193,7 +226,7 @@ async function main() {
   }
 
   await fs.writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Updated activity.json (${payload.contribs.length} days, ${payload.events.length} events, ${payload.reposCount} public repos).`);
+  console.log(`Updated activity.json (${payload.contribs.length} days, ${payload.events.length} events, ${Object.keys(payload.repoActivity).length} repos).`);
 }
 
 main().catch(err => {

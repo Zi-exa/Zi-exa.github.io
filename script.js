@@ -998,6 +998,216 @@
     }
   ];
 
+  const GH_OWNER = 'Zi-exa';
+  const MONTHS_ID_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const modalActivityStore = { repoActivity: {}, events: [], loaded: false, loadPromise: null };
+  const repoCommitsCache = new Map();
+  let modalActivitySeq = 0;
+
+  function escModalHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function fmtModalRelTime(iso) {
+    if (!iso) return '';
+    const ts = Date.parse(iso);
+    if (Number.isNaN(ts)) return String(iso);
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 60) return 'Baru saja';
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m lalu`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}j lalu`;
+    const days = Math.floor(diffSec / 86400);
+    if (days < 30) return `${days}h lalu`;
+    const d = new Date(ts);
+    return `${d.getDate()} ${MONTHS_ID_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function ensureModalActivityStore() {
+    if (modalActivityStore.loaded) return Promise.resolve(modalActivityStore);
+    if (!modalActivityStore.loadPromise) {
+      modalActivityStore.loadPromise = fetch('./activity.json', { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && typeof data === 'object') {
+            if (data.repoActivity && typeof data.repoActivity === 'object') {
+              modalActivityStore.repoActivity = { ...modalActivityStore.repoActivity, ...data.repoActivity };
+            }
+            if (Array.isArray(data.events) && data.events.length) {
+              modalActivityStore.events = data.events;
+            }
+          }
+          modalActivityStore.loaded = true;
+          return modalActivityStore;
+        })
+        .catch(() => {
+          modalActivityStore.loaded = true;
+          return modalActivityStore;
+        });
+    }
+    return modalActivityStore.loadPromise;
+  }
+
+  function findStoredRepoActivity(repoName) {
+    if (!repoName) return null;
+    const lower = repoName.toLowerCase();
+    const map = modalActivityStore.repoActivity || {};
+    const directKey = Object.keys(map).find(k => k.toLowerCase() === lower);
+    if (directKey && map[directKey]) {
+      const entry = map[directKey];
+      if (Array.isArray(entry.commits) && entry.commits.length) {
+        return {
+          branch: entry.branch || 'main',
+          commits: entry.commits,
+          source: 'Sync · Actions',
+          live: true
+        };
+      }
+    }
+    const matchedEvents = (modalActivityStore.events || []).filter(
+      ev => ev && ev.repo && ev.repo.toLowerCase() === lower
+    );
+    if (matchedEvents.length) {
+      return {
+        branch: matchedEvents[0].branch || 'main',
+        commits: matchedEvents.slice(0, 4).map(ev => ({
+          sha: '',
+          msg: ev.msg,
+          iso: ev.iso || ev.time || '',
+          url: ev.url || `https://github.com/${GH_OWNER}/${encodeURIComponent(repoName)}`
+        })),
+        source: 'Sync · Actions',
+        live: true
+      };
+    }
+    return null;
+  }
+
+  async function renderModalActivity(repo) {
+    const section = $('#modal-activity');
+    const listEl = $('#modal-act-list');
+    const statusPill = $('#modal-act-status');
+    const statusText = $('#modal-act-status-text');
+    const branchEl = $('#modal-act-branch');
+    if (!section || !listEl) return;
+
+    const repoName = repo.repoName || (repo.url && repo.url.includes('github.com/')
+      ? repo.url.replace(/\/+$/, '').split('/').pop()
+      : repo.name);
+
+    if (!repoName) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    const seq = ++modalActivitySeq;
+
+    const paint = ({ commits, branch, source, live }) => {
+      if (seq !== modalActivitySeq) return;
+      if (branchEl) {
+        if (branch) {
+          branchEl.textContent = branch;
+          branchEl.hidden = false;
+        } else {
+          branchEl.hidden = true;
+        }
+      }
+      statusPill?.classList.toggle('is-live', Boolean(live));
+      if (statusText) statusText.textContent = source || 'Snapshot';
+
+      if (!commits || !commits.length) {
+        const fallbackUrl = repo.url || `https://github.com/${GH_OWNER}/${encodeURIComponent(repoName)}`;
+        listEl.innerHTML = `
+          <a class="modal-act-item" href="${escModalHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer">
+            <span class="modal-act-marker" aria-hidden="true"></span>
+            <div class="modal-act-body">
+              <p class="modal-act-msg">Lihat riwayat commit terbaru repositori ${escModalHtml(repoName)} di GitHub</p>
+              <div class="modal-act-meta">
+                <span class="modal-act-meta-left">
+                  <span class="modal-act-time">Pembaruan ${escModalHtml(repo.updated || 'terbaru')}</span>
+                </span>
+                <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+              </div>
+            </div>
+          </a>`;
+        return;
+      }
+
+      listEl.innerHTML = commits.slice(0, 4).map(cm => `
+        <a class="modal-act-item" href="${escModalHtml(cm.url || repo.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="modal-act-marker" aria-hidden="true"></span>
+          <div class="modal-act-body">
+            <p class="modal-act-msg">${escModalHtml(cm.msg)}</p>
+            <div class="modal-act-meta">
+              <span class="modal-act-meta-left">
+                ${cm.sha ? `<span class="modal-act-sha">${escModalHtml(cm.sha)}</span>` : ''}
+                <span class="modal-act-time">${escModalHtml(fmtModalRelTime(cm.iso))}</span>
+              </span>
+              <span class="modal-act-arr" aria-hidden="true">&nearr;</span>
+            </div>
+          </div>
+        </a>`).join('');
+    };
+
+    // 1. Check fresh live per-repo cache first
+    const cached = repoCommitsCache.get(repoName.toLowerCase());
+    if (cached && Date.now() - cached.ts < 3 * 60 * 1000) {
+      paint(cached.data);
+      return;
+    }
+
+    // 2. Render immediately from local activity.json store (or wait briefly if still loading)
+    let stored = findStoredRepoActivity(repoName);
+    if (!stored && !modalActivityStore.loaded) {
+      if (statusText) statusText.textContent = 'Memuat...';
+      statusPill?.classList.remove('is-live');
+      listEl.innerHTML = '<div class="modal-act-empty">Mengambil aktivitas terbaru repositori...</div>';
+      await ensureModalActivityStore();
+      if (seq !== modalActivitySeq) return;
+      stored = findStoredRepoActivity(repoName);
+    }
+
+    if (stored) {
+      paint(stored);
+    } else {
+      paint({ commits: [], branch: '', source: 'Snapshot', live: false });
+    }
+
+    // 3. Background live check against GitHub API for freshest commits
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4200);
+      const res = await fetch(
+        `https://api.github.com/repos/${GH_OWNER}/${encodeURIComponent(repoName)}/commits?per_page=4`,
+        { signal: ctrl.signal, headers: { Accept: 'application/vnd.github+json' } }
+      ).finally(() => clearTimeout(t));
+      if (!res.ok || seq !== modalActivitySeq) return;
+      const raw = await res.json();
+      if (!Array.isArray(raw) || !raw.length || seq !== modalActivitySeq) return;
+      const liveCommits = raw
+        .map(cm => ({
+          sha: cm.sha ? String(cm.sha).slice(0, 7) : '',
+          msg: (cm.commit?.message || '').split('\n')[0] || `Commit pada ${repoName}`,
+          iso: cm.commit?.author?.date || cm.commit?.committer?.date || '',
+          url: cm.html_url || repo.url
+        }))
+        .filter(cm => !cm.msg.includes('[skip ci]'))
+        .slice(0, 4);
+      if (!liveCommits.length) return;
+      const liveData = {
+        branch: stored?.branch || 'main',
+        commits: liveCommits,
+        source: 'Live · GitHub',
+        live: true
+      };
+      repoCommitsCache.set(repoName.toLowerCase(), { ts: Date.now(), data: liveData });
+      paint(liveData);
+    } catch (_) {
+      // Keep Actions-synced or snapshot state silently when API is unreachable/rate-limited
+    }
+  }
+
   function openRepoModal(repo) {
     const modal = $('#project-modal');
     if (!modal || !repo) return;
@@ -1041,6 +1251,7 @@
       }
     }
     modal.dataset.currentUrl = repo.url;
+    renderModalActivity(repo);
     modal.showModal();
     setTimeout(() => jelly(modal, 0.032, 0.42), 120);
   }
@@ -3610,6 +3821,17 @@ Mar 2026  dotfiles (Komorebi/YASB), kompres-file, vscode & zen-browser`
         fetchWithTimeout(`https://api.github.com/users/${GH_USER}/events/public?per_page=20${bust}`, 5500, force),
         fetchWithTimeout(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=8&type=owner${bust}`, 5500, force)
       ]);
+
+      if (force) repoCommitsCache.clear();
+      if (localSync && typeof localSync === 'object') {
+        if (localSync.repoActivity && typeof localSync.repoActivity === 'object') {
+          modalActivityStore.repoActivity = { ...modalActivityStore.repoActivity, ...localSync.repoActivity };
+        }
+        if (Array.isArray(localSync.events) && localSync.events.length) {
+          modalActivityStore.events = localSync.events;
+        }
+        modalActivityStore.loaded = true;
+      }
 
       const localContribs = Array.isArray(localSync?.contribs) && localSync.contribs.length ? localSync.contribs : null;
       const localEvents = Array.isArray(localSync?.events) && localSync.events.length

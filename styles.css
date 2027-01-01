@@ -2800,7 +2800,7 @@ dialog.modal {
   border-radius: var(--r-2xl);
   background: var(--s1);
   color: var(--text);
-  width: min(520px, calc(100vw - 32px));
+  width: min(560px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
   overflow: auto;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -2891,6 +2891,196 @@ dialog.modal.is-closing::backdrop {
 }
 
 .metric-box span {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.modal-activity {
+  background: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-act-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-act-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.modal-act-title-wrap svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.modal-act-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-act-branch {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--s1);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.modal-act-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--s1);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.modal-act-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-2);
+  flex-shrink: 0;
+}
+
+.modal-act-status.is-live {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+}
+
+.modal-act-status.is-live .modal-act-dot {
+  background: var(--accent);
+}
+
+.modal-act-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal-act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 160ms var(--ease-std), border-color 160ms var(--ease-std), transform 220ms var(--spring-fast);
+}
+
+.modal-act-item:hover {
+  background: var(--s3);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  transform: translateX(2px);
+}
+
+.modal-act-marker {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.modal-act-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-act-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal-act-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-act-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-act-sha {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-c);
+  color: var(--on-accent-c);
+}
+
+.modal-act-time {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-2);
+}
+
+.modal-act-arr {
+  font-size: 0.78rem;
+  color: var(--text-2);
+  transition: transform 180ms var(--ease-std), color 180ms var(--ease-std);
+}
+
+.modal-act-item:hover .modal-act-arr {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.modal-act-empty {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px dashed var(--line);
   font-size: 0.82rem;
   color: var(--text-2);
 }

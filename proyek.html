@@ -29,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=83" />
+  <link rel="stylesheet" href="styles.css?v=84" />
 </head>
 <body data-page="proyek">
   <header class="bar" role="banner">
@@ -249,6 +249,22 @@
       <div class="modal-metrics" id="modal-metrics"></div>
       <p id="modal-desc" style="margin:0;color:var(--text-2);font-size:0.95rem;line-height:1.65;"></p>
       <div class="tech-chips" id="modal-tech"></div>
+      <section class="modal-activity" id="modal-activity" aria-label="Aktivitas repositori proyek">
+        <div class="modal-act-head">
+          <div class="modal-act-title-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></svg>
+            <span>Aktivitas Proyek</span>
+          </div>
+          <div class="modal-act-badges">
+            <span class="modal-act-branch mono" id="modal-act-branch" hidden>main</span>
+            <span class="modal-act-status" id="modal-act-status">
+              <i class="modal-act-dot" aria-hidden="true"></i>
+              <span id="modal-act-status-text">Memuat...</span>
+            </span>
+          </div>
+        </div>
+        <div class="modal-act-list" id="modal-act-list"></div>
+      </section>
       <div class="actions">
         <a id="modal-repo" href="https://github.com/Zi-exa" target="_blank" rel="noopener noreferrer" class="btn accent sm">Buka Repositori &nearr;</a>
         <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn tonal sm" hidden>Rilis / Demo &nearr;</a>
@@ -258,6 +274,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=66"></script>
+  <script src="script.js?v=67"></script>
 </body>
 </html>
