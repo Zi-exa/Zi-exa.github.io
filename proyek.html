@@ -29,7 +29,7 @@
       if (sessionStorage.getItem('rp-win-max') === '1') document.documentElement.classList.add('win-maximized');
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=85" />
+  <link rel="stylesheet" href="styles.css?v=86" />
 </head>
 <body data-page="proyek">
   <header class="bar" role="banner">
@@ -261,7 +261,7 @@
           <div class="modal-act-title-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></svg>
             <span>Aktivitas</span>
-            <div class="modal-act-spark" id="modal-act-spark" aria-hidden="true"></div>
+            <span class="modal-act-step mono" id="modal-act-step"></span>
           </div>
           <div class="modal-act-badges">
             <span class="modal-act-branch mono" id="modal-act-branch" hidden>main</span>
@@ -291,6 +291,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=68"></script>
+  <script src="script.js?v=69"></script>
 </body>
 </html>

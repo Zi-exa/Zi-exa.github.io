@@ -3086,23 +3086,13 @@ dialog.modal.is-closing::backdrop {
   flex-shrink: 0;
 }
 
-.modal-act-spark {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 14px;
-  margin-left: 2px;
-}
-
-.modal-act-spark i {
-  display: block;
-  width: 3px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--accent) 52%, var(--line));
-}
-
-.modal-act-spark i.hi {
-  background: var(--accent);
+.modal-act-step {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent-c);
+  color: var(--on-accent-c);
 }
 
 .modal-act-badges {
@@ -3153,16 +3143,90 @@ dialog.modal.is-closing::backdrop {
 }
 
 .modal-act-list {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+}
+
+.act-prog {
+  position: relative;
+  padding: 6px 4px 2px;
+}
+
+.act-prog-track {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--s1);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.act-prog-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width 320ms var(--spring-fast);
+}
+
+.act-prog-dots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.act-dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.act-dot:disabled {
+  cursor: default;
+}
+
+.act-dot-core {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--s1);
+  border: 2px solid var(--line);
+  transition: transform 240ms var(--spring-fast), background-color 180ms var(--ease-std), border-color 180ms var(--ease-std), box-shadow 200ms var(--ease-std);
+}
+
+.act-dot.is-done .act-dot-core {
+  background: var(--accent);
+  border-color: var(--s2);
+}
+
+.act-dot:not(:disabled):hover .act-dot-core {
+  transform: scale(1.18);
+  border-color: var(--accent);
+}
+
+.act-dot.is-current .act-dot-core {
+  transform: scale(1.25);
+  background: var(--accent);
+  border-color: var(--s1);
+  box-shadow: 0 0 0 4px var(--accent-c);
 }
 
 .modal-act-item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
   background: var(--s1);
@@ -3179,9 +3243,9 @@ dialog.modal.is-closing::backdrop {
 }
 
 .modal-act-marker {
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
   background: var(--accent-c);
   color: var(--accent);
   display: grid;
@@ -3190,21 +3254,15 @@ dialog.modal.is-closing::backdrop {
 }
 
 .modal-act-marker svg {
-  width: 13px;
-  height: 13px;
-}
-
-.modal-act-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  width: 12px;
+  height: 12px;
 }
 
 .modal-act-msg {
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text);
@@ -3213,27 +3271,26 @@ dialog.modal.is-closing::backdrop {
   text-overflow: ellipsis;
 }
 
-.modal-act-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .modal-act-sha {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-c);
+  color: var(--on-accent-c);
+  flex-shrink: 0;
 }
 
 .modal-act-time {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--text-2);
+  flex-shrink: 0;
 }
 
 .modal-act-arr {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-2);
   flex-shrink: 0;
   transition: transform 180ms var(--ease-std), color 180ms var(--ease-std);
