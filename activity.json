@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2027-01-01T04:15:02.385Z",
+  "generatedAt": "2027-01-01T04:25:22.340Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1850,11 +1850,20 @@
     },
     {
       "date": "2027-01-01",
-      "count": 4,
+      "count": 5,
       "level": 1
     }
   ],
   "events": [
+    {
+      "kind": "push",
+      "repo": "Zi-exa.github.io",
+      "branch": "main",
+      "count": 1,
+      "msg": "feat: switch project detail activity to vertical stepper with large nodes",
+      "iso": "2027-01-01T04:25:07Z",
+      "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
+    },
     {
       "kind": "push",
       "repo": "Zi-exa.github.io",
@@ -1872,15 +1881,6 @@
       "msg": "design: simplify project cards and detail modal with M3 emblems and icons",
       "iso": "2027-01-01T04:07:57Z",
       "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/30bcf05b5c7fc38c528d282d2d2d55a9dbacb13d"
-    },
-    {
-      "kind": "push",
-      "repo": "Zi-exa.github.io",
-      "branch": "main",
-      "count": 1,
-      "msg": "feat: add per-project GitHub activity feed in project detail modal",
-      "iso": "2027-01-01T03:21:12Z",
-      "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/89df2c0a9c545aa139dad0f7f8fc463f6aa28120"
     },
     {
       "kind": "push",
@@ -1996,6 +1996,125 @@
         }
       ]
     },
+    "sunan-notifier-mobile": {
+      "branch": "master",
+      "pushedAt": "2026-12-29T04:07:28Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "64945ea",
+          "msg": "fix(mobile): animasi angka putar tiap buka dashboard",
+          "iso": "2026-10-14T16:56:53Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/64945ea52dd7e4d41d95225d529109374c457e3a"
+        },
+        {
+          "sha": "524502c",
+          "msg": "feat(mobile): progress penuhi baris berkas",
+          "iso": "2026-10-14T16:48:25Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/524502cdbd52f2a013360eca7e8cfae38dba46ba"
+        },
+        {
+          "sha": "ec2db49",
+          "msg": "feat(mobile): animasi progress unduhan",
+          "iso": "2026-10-14T16:42:45Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/ec2db49f06ae86ed2549fadc17f6819fb173c348"
+        },
+        {
+          "sha": "cd30fc9",
+          "msg": "fix(mobile): bar search rapat di atas filter",
+          "iso": "2026-10-14T16:30:44Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/cd30fc9d21755c304a3a3edcdecf633b47c7878f"
+        }
+      ]
+    },
+    "sunan-notifier-workspace": {
+      "branch": "master",
+      "pushedAt": "2026-12-29T04:07:30Z",
+      "stars": 2,
+      "commits": [
+        {
+          "sha": "0cba102",
+          "msg": "docs: jalur unggah SUNAN sudah teruji ke area draft",
+          "iso": "2026-12-28T03:54:19Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/0cba10283fd5fc0617799acb873beacdfc276f91"
+        },
+        {
+          "sha": "11a8760",
+          "msg": "docs: tambah rencana pengumpulan tugas di aplikasi",
+          "iso": "2026-12-28T03:53:24Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/11a87600e3ca0054540564292667ff9bcc47cb22"
+        },
+        {
+          "sha": "a602e24",
+          "msg": "docs: quiz menyatu dengan tugas, tombol buka diganti kerjakan di aplikasi",
+          "iso": "2026-12-28T03:52:00Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/a602e24d8d6695154fbe01a61fc685c92c226cb9"
+        },
+        {
+          "sha": "3e5dad5",
+          "msg": "docs: update otomatis build pretest dan jebakan manifest",
+          "iso": "2026-12-28T03:48:52Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/3e5dad5a1ff73c393befe311f92af0236aa25065"
+        }
+      ]
+    },
+    "zen-browser": {
+      "branch": "master",
+      "pushedAt": "2026-03-03T19:32:08Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "c161d3a",
+          "msg": "Add nighttab config, screenshot, and README",
+          "iso": "2026-03-03T19:32:01Z",
+          "url": "https://github.com/Zi-exa/zen-browser/commit/c161d3a033a8c21d523740d3c449b0195123ee6d"
+        },
+        {
+          "sha": "ff1eea5",
+          "msg": "Initial commit: Zen Browser chrome customization",
+          "iso": "2026-03-03T18:10:52Z",
+          "url": "https://github.com/Zi-exa/zen-browser/commit/ff1eea5f55dce4cd6470589493a71f890bc092fa"
+        }
+      ]
+    },
+    "Zi-exa.github.io": {
+      "branch": "main",
+      "pushedAt": "2027-01-01T04:25:09Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "3912591",
+          "msg": "feat: switch project detail activity to vertical stepper with large nodes",
+          "iso": "2027-01-01T04:25:07Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
+        },
+        {
+          "sha": "5688636",
+          "msg": "feat: turn project detail activity into interactive progress dot bar",
+          "iso": "2027-01-01T04:14:29Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/568863698287b1ade6f2c1bf0a853439a81aa57d"
+        },
+        {
+          "sha": "30bcf05",
+          "msg": "design: simplify project cards and detail modal with M3 emblems and icons",
+          "iso": "2027-01-01T04:07:57Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/30bcf05b5c7fc38c528d282d2d2d55a9dbacb13d"
+        }
+      ]
+    },
+    "shopeehunter-docs": {
+      "branch": "main",
+      "pushedAt": "2026-05-18T19:01:30Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "320a08b",
+          "msg": "Initial public release",
+          "iso": "2026-05-18T19:01:17Z",
+          "url": "https://github.com/Zi-exa/shopeehunter-docs/commit/320a08bf95f1de40dfc9ca71aed9e3ea0f62628e"
+        }
+      ]
+    },
     "perumahan-karya-barokah-sejahtera": {
       "branch": "main",
       "pushedAt": "2026-05-20T14:16:06Z",
@@ -2006,6 +2125,37 @@
           "msg": "Initial project publish",
           "iso": "2026-05-20T14:15:24Z",
           "url": "https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera/commit/c0b3f6373aa4868d144be727f6e9fc79d3946da3"
+        }
+      ]
+    },
+    "dotfiles": {
+      "branch": "master",
+      "pushedAt": "2026-03-17T23:18:01Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "07eff4b",
+          "msg": "Update styles.css and config.yaml",
+          "iso": "2026-03-17T23:17:49Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
+        },
+        {
+          "sha": "e3e3409",
+          "msg": "Add PowerShell to What's Included section",
+          "iso": "2026-03-03T20:02:22Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
+        },
+        {
+          "sha": "e8ea659",
+          "msg": "Add Flowlauncher to What's Included section",
+          "iso": "2026-03-03T20:00:59Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
+        },
+        {
+          "sha": "d0f2d1a",
+          "msg": "Remove all yasb logs",
+          "iso": "2026-03-03T19:39:28Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
         }
       ]
     },
@@ -2050,25 +2200,6 @@
           "msg": "Initial commit: VS Code settings and preview image",
           "iso": "2026-03-03T19:32:08Z",
           "url": "https://github.com/Zi-exa/vscode-island-catputtcin-mocca/commit/fcfdb885cf7bab8ae0da7e0133ddee0364483e1c"
-        }
-      ]
-    },
-    "zen-browser": {
-      "branch": "master",
-      "pushedAt": "2026-03-03T19:32:08Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "c161d3a",
-          "msg": "Add nighttab config, screenshot, and README",
-          "iso": "2026-03-03T19:32:01Z",
-          "url": "https://github.com/Zi-exa/zen-browser/commit/c161d3a033a8c21d523740d3c449b0195123ee6d"
-        },
-        {
-          "sha": "ff1eea5",
-          "msg": "Initial commit: Zen Browser chrome customization",
-          "iso": "2026-03-03T18:10:52Z",
-          "url": "https://github.com/Zi-exa/zen-browser/commit/ff1eea5f55dce4cd6470589493a71f890bc092fa"
         }
       ]
     },
@@ -2134,81 +2265,6 @@
         }
       ]
     },
-    "shopeehunter-docs": {
-      "branch": "main",
-      "pushedAt": "2026-05-18T19:01:30Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "320a08b",
-          "msg": "Initial public release",
-          "iso": "2026-05-18T19:01:17Z",
-          "url": "https://github.com/Zi-exa/shopeehunter-docs/commit/320a08bf95f1de40dfc9ca71aed9e3ea0f62628e"
-        }
-      ]
-    },
-    "sunan-notifier-mobile": {
-      "branch": "master",
-      "pushedAt": "2026-12-29T04:07:28Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "64945ea",
-          "msg": "fix(mobile): animasi angka putar tiap buka dashboard",
-          "iso": "2026-10-14T16:56:53Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/64945ea52dd7e4d41d95225d529109374c457e3a"
-        },
-        {
-          "sha": "524502c",
-          "msg": "feat(mobile): progress penuhi baris berkas",
-          "iso": "2026-10-14T16:48:25Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/524502cdbd52f2a013360eca7e8cfae38dba46ba"
-        },
-        {
-          "sha": "ec2db49",
-          "msg": "feat(mobile): animasi progress unduhan",
-          "iso": "2026-10-14T16:42:45Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/ec2db49f06ae86ed2549fadc17f6819fb173c348"
-        },
-        {
-          "sha": "cd30fc9",
-          "msg": "fix(mobile): bar search rapat di atas filter",
-          "iso": "2026-10-14T16:30:44Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/cd30fc9d21755c304a3a3edcdecf633b47c7878f"
-        }
-      ]
-    },
-    "dotfiles": {
-      "branch": "master",
-      "pushedAt": "2026-03-17T23:18:01Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "07eff4b",
-          "msg": "Update styles.css and config.yaml",
-          "iso": "2026-03-17T23:17:49Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
-        },
-        {
-          "sha": "e3e3409",
-          "msg": "Add PowerShell to What's Included section",
-          "iso": "2026-03-03T20:02:22Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
-        },
-        {
-          "sha": "e8ea659",
-          "msg": "Add Flowlauncher to What's Included section",
-          "iso": "2026-03-03T20:00:59Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
-        },
-        {
-          "sha": "d0f2d1a",
-          "msg": "Remove all yasb logs",
-          "iso": "2026-03-03T19:39:28Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
-        }
-      ]
-    },
     "wa-muse-bridge": {
       "branch": "main",
       "pushedAt": "2026-12-27T15:55:25Z",
@@ -2237,62 +2293,6 @@
           "msg": "Baca balasan Blood lewat sesi CDP tanpa mengaktifkan tab berulang kali",
           "iso": "2026-12-27T15:26:10Z",
           "url": "https://github.com/Zi-exa/wa-muse-bridge/commit/73e87c2ba6dd9872baba2617ee0fdd8318cc3ec3"
-        }
-      ]
-    },
-    "sunan-notifier-workspace": {
-      "branch": "master",
-      "pushedAt": "2026-12-29T04:07:30Z",
-      "stars": 2,
-      "commits": [
-        {
-          "sha": "0cba102",
-          "msg": "docs: jalur unggah SUNAN sudah teruji ke area draft",
-          "iso": "2026-12-28T03:54:19Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/0cba10283fd5fc0617799acb873beacdfc276f91"
-        },
-        {
-          "sha": "11a8760",
-          "msg": "docs: tambah rencana pengumpulan tugas di aplikasi",
-          "iso": "2026-12-28T03:53:24Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/11a87600e3ca0054540564292667ff9bcc47cb22"
-        },
-        {
-          "sha": "a602e24",
-          "msg": "docs: quiz menyatu dengan tugas, tombol buka diganti kerjakan di aplikasi",
-          "iso": "2026-12-28T03:52:00Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/a602e24d8d6695154fbe01a61fc685c92c226cb9"
-        },
-        {
-          "sha": "3e5dad5",
-          "msg": "docs: update otomatis build pretest dan jebakan manifest",
-          "iso": "2026-12-28T03:48:52Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-workspace/commit/3e5dad5a1ff73c393befe311f92af0236aa25065"
-        }
-      ]
-    },
-    "Zi-exa.github.io": {
-      "branch": "main",
-      "pushedAt": "2027-01-01T04:14:31Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "5688636",
-          "msg": "feat: turn project detail activity into interactive progress dot bar",
-          "iso": "2027-01-01T04:14:29Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/568863698287b1ade6f2c1bf0a853439a81aa57d"
-        },
-        {
-          "sha": "30bcf05",
-          "msg": "design: simplify project cards and detail modal with M3 emblems and icons",
-          "iso": "2027-01-01T04:07:57Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/30bcf05b5c7fc38c528d282d2d2d55a9dbacb13d"
-        },
-        {
-          "sha": "89df2c0",
-          "msg": "feat: add per-project GitHub activity feed in project detail modal",
-          "iso": "2027-01-01T03:21:12Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/89df2c0a9c545aa139dad0f7f8fc463f6aa28120"
         }
       ]
     }
