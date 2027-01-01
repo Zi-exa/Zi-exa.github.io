@@ -1581,6 +1581,9 @@
       tokyonight: 'Shibuya'
     };
 
+    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>';
+    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>';
+
     function syncUI() {
       const theme = document.documentElement.getAttribute('data-theme') || 'dark';
       const pal = document.documentElement.getAttribute('data-palette') || 'lucid';
@@ -1593,6 +1596,13 @@
       pageLight?.classList.toggle('active', theme === 'light');
       if (panelName) panelName.textContent = statusStr;
       if (pageStatus) pageStatus.textContent = `${statusStr} · Wall ${PAL_WALL_NAMES[pal] || 'Sync'}`;
+      if (themeToggle) {
+        const isLight = theme === 'light';
+        themeToggle.innerHTML = isLight ? ICON_MOON : ICON_SUN;
+        themeToggle.setAttribute('aria-label', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+        themeToggle.setAttribute('title', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+      }
 
       $$('.pal-tile').forEach(t => t.classList.toggle('active', t.dataset.pal === pal));
       $$('.mini-pal').forEach(t => t.classList.toggle('active', t.dataset.pal === pal));
