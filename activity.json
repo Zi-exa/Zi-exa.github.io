@@ -1,6 +1,6 @@
 {
   "user": "Zi-exa",
-  "generatedAt": "2027-01-02T02:29:15.250Z",
+  "generatedAt": "2027-01-02T09:31:22.175Z",
   "reposCount": 13,
   "contribs": [
     {
@@ -1952,34 +1952,16 @@
     }
   ],
   "repoActivity": {
-    "LabelPrinter420B": {
-      "branch": "master",
-      "pushedAt": "2026-12-30T11:49:56Z",
+    "Zi-exa.github.io": {
+      "branch": "main",
+      "pushedAt": "2027-01-02T02:29:16Z",
       "stars": 0,
       "commits": [
         {
-          "sha": "5bce95c",
-          "msg": "docs: catat ukuran 78x100 dan kalibrasi",
-          "iso": "2026-12-30T11:49:55Z",
-          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/5bce95c944b2b713dc6f68fba4d1fa763e70d374"
-        },
-        {
-          "sha": "1248152",
-          "msg": "feat: ukuran label 78x100 dan kalibrasi posisi skala v1.2.0",
-          "iso": "2026-12-30T11:36:09Z",
-          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/124815204b8dbbfcfaa6ce6a0c06c2bc7c954181"
-        },
-        {
-          "sha": "112bf84",
-          "msg": "feat: in-app auto-update (cek update.json + dialog) v1.1.0",
-          "iso": "2026-09-24T21:15:51Z",
-          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/112bf84bc7db5f440292da9a7efd34715959789a"
-        },
-        {
-          "sha": "5dff5a3",
-          "msg": "ci: add GitHub Actions build debug+release APK",
-          "iso": "2026-09-24T21:10:48Z",
-          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/5dff5a3542a127557a49328d52b30299239c3115"
+          "sha": "3912591",
+          "msg": "feat: switch project detail activity to vertical stepper with large nodes",
+          "iso": "2027-01-01T04:25:07Z",
+          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
         }
       ]
     },
@@ -2014,16 +1996,104 @@
         }
       ]
     },
-    "Zi-exa.github.io": {
+    "sunan-notifier-releases": {
       "branch": "main",
-      "pushedAt": "2027-01-01T21:37:19Z",
+      "pushedAt": "2026-10-14T14:10:29Z",
       "stars": 0,
       "commits": [
         {
-          "sha": "3912591",
-          "msg": "feat: switch project detail activity to vertical stepper with large nodes",
-          "iso": "2027-01-01T04:25:07Z",
-          "url": "https://github.com/Zi-exa/Zi-exa.github.io/commit/391259173519681adf2bd649959975f9f4cdde91"
+          "sha": "314e437",
+          "msg": "Update ke v1.1.1",
+          "iso": "2026-10-14T14:10:29Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/314e437a5c718a4ebba59a6ac507ac60e8fb7979"
+        },
+        {
+          "sha": "3a450a2",
+          "msg": "Update ke v1.1.0",
+          "iso": "2026-10-08T01:58:06Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/3a450a23068dd60e8a0207d88fc880c2ae584465"
+        },
+        {
+          "sha": "001296d",
+          "msg": "chore: publish update feed for 1.0.1",
+          "iso": "2026-04-26T20:15:34Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/001296d4c6f8e0a81d1e6b432a27c7cfc7ed860e"
+        },
+        {
+          "sha": "a37e8ec",
+          "msg": "chore: add initial update manifest",
+          "iso": "2026-04-26T19:15:34Z",
+          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/a37e8ec407ce58e00b8b94d326bb82aaf88eb332"
+        }
+      ]
+    },
+    "perumahan-karya-barokah-sejahtera": {
+      "branch": "main",
+      "pushedAt": "2026-05-20T14:16:06Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "c0b3f63",
+          "msg": "Initial project publish",
+          "iso": "2026-05-20T14:15:24Z",
+          "url": "https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera/commit/c0b3f6373aa4868d144be727f6e9fc79d3946da3"
+        }
+      ]
+    },
+    "LabelPrinter420B": {
+      "branch": "master",
+      "pushedAt": "2026-12-30T11:49:56Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "5bce95c",
+          "msg": "docs: catat ukuran 78x100 dan kalibrasi",
+          "iso": "2026-12-30T11:49:55Z",
+          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/5bce95c944b2b713dc6f68fba4d1fa763e70d374"
+        },
+        {
+          "sha": "1248152",
+          "msg": "feat: ukuran label 78x100 dan kalibrasi posisi skala v1.2.0",
+          "iso": "2026-12-30T11:36:09Z",
+          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/124815204b8dbbfcfaa6ce6a0c06c2bc7c954181"
+        },
+        {
+          "sha": "112bf84",
+          "msg": "feat: in-app auto-update (cek update.json + dialog) v1.1.0",
+          "iso": "2026-09-24T21:15:51Z",
+          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/112bf84bc7db5f440292da9a7efd34715959789a"
+        },
+        {
+          "sha": "5dff5a3",
+          "msg": "ci: add GitHub Actions build debug+release APK",
+          "iso": "2026-09-24T21:10:48Z",
+          "url": "https://github.com/Zi-exa/LabelPrinter420B/commit/5dff5a3542a127557a49328d52b30299239c3115"
+        }
+      ]
+    },
+    "shopeehunter-docs": {
+      "branch": "main",
+      "pushedAt": "2026-05-18T19:01:30Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "320a08b",
+          "msg": "Initial public release",
+          "iso": "2026-05-18T19:01:17Z",
+          "url": "https://github.com/Zi-exa/shopeehunter-docs/commit/320a08bf95f1de40dfc9ca71aed9e3ea0f62628e"
+        }
+      ]
+    },
+    "vscode-island-catputtcin-mocca": {
+      "branch": "master",
+      "pushedAt": "2026-03-03T19:32:10Z",
+      "stars": 0,
+      "commits": [
+        {
+          "sha": "fcfdb88",
+          "msg": "Initial commit: VS Code settings and preview image",
+          "iso": "2026-03-03T19:32:08Z",
+          "url": "https://github.com/Zi-exa/vscode-island-catputtcin-mocca/commit/fcfdb885cf7bab8ae0da7e0133ddee0364483e1c"
         }
       ]
     },
@@ -2058,34 +2128,34 @@
         }
       ]
     },
-    "sunan-notifier-releases": {
-      "branch": "main",
-      "pushedAt": "2026-10-14T14:10:29Z",
+    "dotfiles": {
+      "branch": "master",
+      "pushedAt": "2026-03-17T23:18:01Z",
       "stars": 0,
       "commits": [
         {
-          "sha": "314e437",
-          "msg": "Update ke v1.1.1",
-          "iso": "2026-10-14T14:10:29Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/314e437a5c718a4ebba59a6ac507ac60e8fb7979"
+          "sha": "07eff4b",
+          "msg": "Update styles.css and config.yaml",
+          "iso": "2026-03-17T23:17:49Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
         },
         {
-          "sha": "3a450a2",
-          "msg": "Update ke v1.1.0",
-          "iso": "2026-10-08T01:58:06Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/3a450a23068dd60e8a0207d88fc880c2ae584465"
+          "sha": "e3e3409",
+          "msg": "Add PowerShell to What's Included section",
+          "iso": "2026-03-03T20:02:22Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
         },
         {
-          "sha": "001296d",
-          "msg": "chore: publish update feed for 1.0.1",
-          "iso": "2026-04-26T20:15:34Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/001296d4c6f8e0a81d1e6b432a27c7cfc7ed860e"
+          "sha": "e8ea659",
+          "msg": "Add Flowlauncher to What's Included section",
+          "iso": "2026-03-03T20:00:59Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
         },
         {
-          "sha": "a37e8ec",
-          "msg": "chore: add initial update manifest",
-          "iso": "2026-04-26T19:15:34Z",
-          "url": "https://github.com/Zi-exa/sunan-notifier-releases/commit/a37e8ec407ce58e00b8b94d326bb82aaf88eb332"
+          "sha": "d0f2d1a",
+          "msg": "Remove all yasb logs",
+          "iso": "2026-03-03T19:39:28Z",
+          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
         }
       ]
     },
@@ -2117,19 +2187,6 @@
           "msg": "fix(mobile): bar search rapat di atas filter",
           "iso": "2026-10-14T16:30:44Z",
           "url": "https://github.com/Zi-exa/sunan-notifier-mobile/commit/cd30fc9d21755c304a3a3edcdecf633b47c7878f"
-        }
-      ]
-    },
-    "shopeehunter-docs": {
-      "branch": "main",
-      "pushedAt": "2026-05-18T19:01:30Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "320a08b",
-          "msg": "Initial public release",
-          "iso": "2026-05-18T19:01:17Z",
-          "url": "https://github.com/Zi-exa/shopeehunter-docs/commit/320a08bf95f1de40dfc9ca71aed9e3ea0f62628e"
         }
       ]
     },
@@ -2192,63 +2249,6 @@
           "msg": "Rapikan Import Data: area unggah jadi satu kartu utuh; kartu checklist tidak lagi meregang",
           "iso": "2026-12-01T23:25:40Z",
           "url": "https://github.com/Zi-exa/track-resi/commit/d2ae98f5a626cb69c58ec3949bb640e8a48d8f9a"
-        }
-      ]
-    },
-    "dotfiles": {
-      "branch": "master",
-      "pushedAt": "2026-03-17T23:18:01Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "07eff4b",
-          "msg": "Update styles.css and config.yaml",
-          "iso": "2026-03-17T23:17:49Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/07eff4b82278adab1f73e28359b5e8f5a5eb49e7"
-        },
-        {
-          "sha": "e3e3409",
-          "msg": "Add PowerShell to What's Included section",
-          "iso": "2026-03-03T20:02:22Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e3e3409f70b8e090af804a673866b82556b25b79"
-        },
-        {
-          "sha": "e8ea659",
-          "msg": "Add Flowlauncher to What's Included section",
-          "iso": "2026-03-03T20:00:59Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/e8ea6597b48fdd905de851ed5f7848c497e1541e"
-        },
-        {
-          "sha": "d0f2d1a",
-          "msg": "Remove all yasb logs",
-          "iso": "2026-03-03T19:39:28Z",
-          "url": "https://github.com/Zi-exa/dotfiles/commit/d0f2d1a2c281c2764a3772aa3d3cb0b02aa1457e"
-        }
-      ]
-    },
-    "vscode-island-catputtcin-mocca": {
-      "branch": "master",
-      "pushedAt": "2026-03-03T19:32:10Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "fcfdb88",
-          "msg": "Initial commit: VS Code settings and preview image",
-          "iso": "2026-03-03T19:32:08Z",
-          "url": "https://github.com/Zi-exa/vscode-island-catputtcin-mocca/commit/fcfdb885cf7bab8ae0da7e0133ddee0364483e1c"
-        }
-      ]
-    },
-    "perumahan-karya-barokah-sejahtera": {
-      "branch": "main",
-      "pushedAt": "2026-05-20T14:16:06Z",
-      "stars": 0,
-      "commits": [
-        {
-          "sha": "c0b3f63",
-          "msg": "Initial project publish",
-          "iso": "2026-05-20T14:15:24Z",
-          "url": "https://github.com/Zi-exa/perumahan-karya-barokah-sejahtera/commit/c0b3f6373aa4868d144be727f6e9fc79d3946da3"
         }
       ]
     },
